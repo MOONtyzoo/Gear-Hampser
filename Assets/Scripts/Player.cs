@@ -3,12 +3,13 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] private Boxcaster groundBoxcaster;
+    
     [Header("Hampster Mode")]
     [SerializeField] private float walkSpeed;
     [SerializeField] private float walkAccel;
     [SerializeField] private float jumpForce;
-    
-    
     
     private InputAction moveAction;
     private Vector2 moveInput;
@@ -35,7 +36,7 @@ public class Player : MonoBehaviour
     
     private void Update()
     {
-        if (jumpAction.triggered) Jump();
+        if (jumpAction.triggered && IsGrounded()) Jump();
     }
 
     private void FixedUpdate()
@@ -61,4 +62,6 @@ public class Player : MonoBehaviour
     {
         rbody.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
     }
+    
+    private bool IsGrounded() => groundBoxcaster.IsHitting();
 }
