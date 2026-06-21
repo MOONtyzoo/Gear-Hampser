@@ -7,13 +7,17 @@ public class Player : MonoBehaviour
     [SerializeField] private Boxcaster groundBoxcaster;
     
     [Header("Hampster Mode")]
-    [SerializeField] private float walkSpeed;
-    [SerializeField] private float walkAccel;
-    [SerializeField] private float jumpForce;
+    [SerializeField, Range(1.0f, 20.0f)] private float walkSpeed;
+    [SerializeField, Range(1.0f, 50.0f)] private float walkAccel;
+    [SerializeField, Range(1.0f, 20.0f)] private float jumpForce;
+    [SerializeField, Range(0.5f, 5.0f)] private float gravityScale;
+    [SerializeField, Range(0.0f, 1.0f)] private float jumpBuffer;
     
     private InputAction moveAction;
     private Vector2 moveInput;
     private InputAction jumpAction;
+    private float timeSinceLastJumpInput;
+    private float timeSinceLastJump;
     private InputAction interactAction;
     private InputAction restartAction;
     
@@ -36,14 +40,18 @@ public class Player : MonoBehaviour
     
     private void Update()
     {
-        if (jumpAction.triggered && IsGrounded()) Jump();
+        timeSinceLastJump += Time.deltaTime;
+        timeSinceLastJumpInput += Time.deltaTime;
+        if (jumpAction.triggered) timeSinceLastJumpInput = 0.0f;
+        if (timeSinceLastJumpInput <= jumpBuffer && CanJump()) Jump();
+        //print(timeSinceLastJump);
     }
 
     private void FixedUpdate()
     {
         moveInput = moveAction.ReadValue<Vector2>();
-        
         ApplyMovementForceX(moveInput.x * walkSpeed, walkAccel);
+        rbody.gravityScale = gravityScale;
     }
     
     private void ApplyMovementForceX(float targetVelocityX, float forceMultiplier)
@@ -60,8 +68,13 @@ public class Player : MonoBehaviour
 
     private void Jump()
     {
+        rbody.linearVelocity *= new Vector2(1.0f, 0.0f);
         rbody.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        timeSinceLastJump = 0.0f;
+        timeSinceLastJumpInput = jumpBuffer + 0.1f;
+        print("Jump!");
     }
     
+    private bool CanJump() => IsGrounded() && timeSinceLastJump >= 0.15f;
     private bool IsGrounded() => groundBoxcaster.IsHitting();
 }
