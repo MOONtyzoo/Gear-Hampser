@@ -27532,7 +27532,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2348275667293321384, guid: e2ddc277226ecef4d9aff0d0b5423b3e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: e2ddc277226ecef4d9aff0d0b5423b3e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

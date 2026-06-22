@@ -63,9 +63,7 @@ public partial class Player : MonoBehaviour
         {
             interactor.Interact();
         }
-
-        stateDebugText.transform.position = transform.position + Vector3.up * 1.4f;
-        stateDebugText.transform.rotation = Quaternion.identity;
+        
         stateDebugText.text = stateMachine.GetCurrentStateString();
         stateDebugText.gameObject.SetActive(showState);
         

@@ -16,12 +16,6 @@ public class Gear : MonoBehaviour, IInteractable
         
         Deselect();
     }
-    
-    private void Update()
-    {
-        text.transform.position = transform.position + Vector3.up * 2.0f;
-        text.transform.rotation = Quaternion.identity;
-    }
 
     public void Move(Vector2 moveInput)
     {

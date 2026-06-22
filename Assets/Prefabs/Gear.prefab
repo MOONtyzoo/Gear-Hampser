@@ -192,6 +192,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5046941261797237150}
   - component: {fileID: 6873963730932630410}
+  - component: {fileID: 1753611998113930160}
   - component: {fileID: 8720306569569189232}
   m_Layer: 0
   m_Name: SelectText
@@ -216,7 +217,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 2}
+  m_AnchoredPosition: {x: 0, y: 1.6}
   m_SizeDelta: {x: 5, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &6873963730932630410
@@ -268,6 +269,19 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1753611998113930160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821200861918574271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be58499a6d4805c4685aa50f9f6389d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StabilizedTransform
+  offset: {x: 0, y: 1.6}
 --- !u!114 &8720306569569189232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -657,7 +671,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 1
+  m_Radius: 0.875
 --- !u!1 &5458758153939046716
 GameObject:
   m_ObjectHideFlags: 0
@@ -685,8 +699,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.875, y: 0.875, z: 0.875}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2400212389308700584}
   - {fileID: 505172652226842520}
