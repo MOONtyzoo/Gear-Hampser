@@ -249,9 +249,12 @@ MonoBehaviour:
   groundBoxcaster: {fileID: 7987906523235921473}
   walkSpeed: 5
   walkAccel: 15
-  jumpDuration: 0.96
-  jumpHeight: 3.5
+  jumpDuration: 1.02
+  jumpHeight: 4.03
+  jumpCutoff: 0.443
+  downGravMult: 1.7
   jumpBuffer: 0.17
+  coyoteTime: 0.14
 --- !u!50 &5897817986413981035
 Rigidbody2D:
   serializedVersion: 5
@@ -323,8 +326,8 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.9375, y: 0.5}
-  m_EdgeRadius: 0
+  m_Size: {x: 0.6375, y: 0.2}
+  m_EdgeRadius: 0.15
 --- !u!1 &7739756032875739482
 GameObject:
   m_ObjectHideFlags: 0

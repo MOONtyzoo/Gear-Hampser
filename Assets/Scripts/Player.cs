@@ -1,12 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/*
- * TODO:
- * 1. Faster downwards gravity
- * 2. Variable jump height
- * 3. Coyote Time
- */
 public class Player : MonoBehaviour
 {
     [Header("References")]
@@ -17,17 +11,28 @@ public class Player : MonoBehaviour
     [SerializeField, Range(1.0f, 50.0f)] private float walkAccel;
     [SerializeField, Range(0.1f, 3.0f)] private float jumpDuration;
     [SerializeField, Range(0.1f, 10.0f)] private float jumpHeight;
+    [Tooltip("What portion of velocity is cut off when releasing jump in mid-air")]
+    [SerializeField, Range(0.0f, 1.0f)] private float jumpCutoff;
+    [Tooltip("Multiplies gravity when falling")]
+    [SerializeField, Range(1.0f, 10.0f)] private float downGravMult;
+    [Tooltip("How much time the jump input is buffered for. Useful for pressing a jump input just before landing on ground.")]
+    
+    [Header("Assists")]
     [SerializeField, Range(0.0f, 1.0f)] private float jumpBuffer;
+    [SerializeField, Range(0.0f, 1.0f)] private float coyoteTime;
     
     private InputAction moveAction;
     private Vector2 moveInput;
     private InputAction jumpAction;
     private float timeSinceLastJumpInput;
     private float timeSinceLastJump;
+    private float timeSinceLastGrounded;
     private InputAction interactAction;
     private InputAction restartAction;
 
     private float jumpVelocity;
+    private float gravity;
+    private float gravityMult;
     
     private Rigidbody2D rbody;
     
@@ -55,16 +60,30 @@ public class Player : MonoBehaviour
     
     private void Update()
     {
-        timeSinceLastJump += Time.deltaTime;
-        timeSinceLastJumpInput += Time.deltaTime;
-        if (jumpAction.triggered) timeSinceLastJumpInput = 0.0f;
-        if (timeSinceLastJumpInput <= jumpBuffer && CanJump()) Jump();
+        HandleJumping();
     }
 
     private void FixedUpdate()
     {
         moveInput = moveAction.ReadValue<Vector2>();
         ApplyMovementForceX(moveInput.x * walkSpeed, walkAccel);
+
+        gravityMult = rbody.linearVelocityY < 0 ? downGravMult : 1.0f;
+        rbody.gravityScale = gravity * gravityMult;
+        Debug.Log(rbody.gravityScale);
+    }
+    
+    private void HandleJumping()
+    {
+        timeSinceLastGrounded += Time.deltaTime;
+        if (IsGrounded()) timeSinceLastGrounded = 0.0f;
+        
+        timeSinceLastJump += Time.deltaTime;
+        timeSinceLastJumpInput += Time.deltaTime;
+        if (jumpAction.triggered) timeSinceLastJumpInput = 0.0f;
+        
+        if (timeSinceLastJumpInput <= jumpBuffer && CanJump()) Jump();
+        if (jumpAction.WasReleasedThisFrame() && rbody.linearVelocityY > 0) rbody.linearVelocityY = Mathf.Lerp(rbody.linearVelocityY, 0, jumpCutoff);
     }
     
     private void ApplyMovementForceX(float targetVelocityX, float forceMultiplier)
@@ -83,22 +102,19 @@ public class Player : MonoBehaviour
     {
         rbody.linearVelocityY = jumpVelocity;
         timeSinceLastJump = 0.0f;
+        
+        // Ensures that jump buffering and coyote time are disabled after a jump
         timeSinceLastJumpInput = jumpBuffer + 0.1f;
+        timeSinceLastGrounded = coyoteTime + 0.1f;
     }
 
     // Jump Settings based on https://www.desmos.com/calculator/eru1tmlz7m
     private void CalibrateJumpSettings()
     {
         jumpVelocity = 4 * jumpHeight / jumpDuration;
-        float newGravity = -8 * jumpHeight / Mathf.Pow(jumpDuration, 2);
-        SetGravity(newGravity);
-    }
-
-    private void SetGravity(float newGravity)
-    {
-        rbody.gravityScale = newGravity / Physics2D.gravity.y;
+        gravity = -8 * jumpHeight / Mathf.Pow(jumpDuration, 2) / Physics2D.gravity.y;
     }
         
-    private bool CanJump() => IsGrounded() && timeSinceLastJump >= 0.15f;
+    private bool CanJump() => timeSinceLastGrounded <= coyoteTime && timeSinceLastJump >= 0.15f;
     private bool IsGrounded() => groundBoxcaster.IsHitting();
 }
