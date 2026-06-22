@@ -16,8 +16,7 @@ public class CameraController : MonoBehaviour
 
     public void TransitionToPosition(Vector2 newPosition)
     {
-        if (roomTransitionRoutine != null) StopCoroutine(roomTransitionRoutine);
-        roomTransitionRoutine = StartCoroutine(TransitionToPositionRoutine(newPosition));
+        roomTransitionRoutine ??= StartCoroutine(TransitionToPositionRoutine(newPosition));
     }
 
     private IEnumerator TransitionToPositionRoutine(Vector2 newPosition)

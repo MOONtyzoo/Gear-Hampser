@@ -7,6 +7,7 @@ public class Gear : MonoBehaviour, IInteractable
 {
     [SerializeField] private float torque;
     [SerializeField] private TextMeshPro text;
+    [SerializeField] public Transform playerRideParent;
 
     private Rigidbody2D rbody;
     

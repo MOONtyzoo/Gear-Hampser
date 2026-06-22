@@ -21,6 +21,8 @@ public partial class Player
         private float jumpBufferTimer;
 
         public bool jumpOnEnter;
+
+        private float walkBlend;
         
         public HamsterState(Player runnerObject) : base(runnerObject) { }
         
@@ -29,6 +31,8 @@ public partial class Player
             playerStats = runnerObject.playerStats;
             rbody = runnerObject.rbody;
             groundBoxcaster = runnerObject.groundBoxcaster;
+            
+            runnerObject.animator.Play("Idle");
 
             if (jumpOnEnter)
             {
@@ -50,6 +54,8 @@ public partial class Player
             
             if (isJumpBuffered && CanJump()) Jump();
             if (runnerObject.jumpAction.WasReleasedThisFrame() && rbody.linearVelocityY > 0) rbody.linearVelocityY *= 1.0f - playerStats.jumpCutoff;
+            
+            runnerObject.animator.SetBool("IsGrounded", IsGrounded());
         }
 
         public override void FixedUpdate()
@@ -76,6 +82,8 @@ public partial class Player
             isJumpBuffered = false;
             timeSinceLastJump = 100.0f;
             timeSinceLastGrounded = 100.0f;
+            
+            runnerObject.animator.ResetTrigger("Jump");
         }
         
         private void ApplyMovementForceX(float targetVelocityX, float forceMultiplier)
@@ -92,10 +100,12 @@ public partial class Player
             // Ensures that jump buffering and coyote time are disabled after a jump
             isJumpBuffered = false;
             timeSinceLastGrounded = playerStats.coyoteTime + 0.1f;
+            
+            runnerObject.animator.SetTrigger("Jump");
         }
         
         private bool CanJump() => timeSinceLastGrounded <= playerStats.coyoteTime && timeSinceLastJump >= 0.15f;
-        private bool IsGrounded() => groundBoxcaster.IsHitting();
+        private bool IsGrounded() => groundBoxcaster.IsHitting() && timeSinceLastJump >= 0.1f;
         public void SetJumpBuffer() { isJumpBuffered = true; jumpBufferTimer = 0.0f; }
         
         // Jump Settings based on https://www.desmos.com/calculator/eru1tmlz7m

@@ -18,6 +18,7 @@ public partial class Player : MonoBehaviour
     [SerializeField] private PlayerStatsSO playerStats;
     [SerializeField] private Boxcaster groundBoxcaster;
     [SerializeField] private Interactor interactor;
+    [SerializeField] private Animator animator;
 
     [Header("Debug")]
     [SerializeField] private TextMeshPro stateDebugText;
@@ -31,6 +32,8 @@ public partial class Player : MonoBehaviour
     
     private Rigidbody2D rbody;
     private Gear riddenGear;
+
+    private float AnimInputBlendX;
     
     private void Awake()
     {
@@ -67,6 +70,8 @@ public partial class Player : MonoBehaviour
         stateDebugText.text = stateMachine.GetCurrentStateString();
         stateDebugText.gameObject.SetActive(showState);
         
+        HandleAnimations();
+        
         stateMachine.Update();
     }
 
@@ -80,5 +85,15 @@ public partial class Player : MonoBehaviour
     {
         riddenGear = gear;
         stateMachine.TransitionToState(StateKey.Gear);
+    }
+
+    private void HandleAnimations()
+    {
+        float inputX = moveInput.x;
+        float walkBlendTarget = moveInput.x == 0 ? 0 : moveInput.x / Mathf.Abs(moveInput.x);
+        AnimInputBlendX = Mathf.Lerp(AnimInputBlendX, walkBlendTarget, Time.deltaTime * 8);
+        
+        animator.SetBool("IsMoving", moveInput.x != 0);
+        animator.SetFloat("InputBlendX", AnimInputBlendX);
     }
 }

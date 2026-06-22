@@ -13,11 +13,14 @@ public partial class Player
         public override void Enter()
         {
             gear = runnerObject.riddenGear;
+            
             runnerObject.rbody.simulated = false;
             runnerObject.rbody.linearVelocity = Vector2.zero;
             runnerObject.rbody.angularVelocity = 0.0f;
-            runnerObject.transform.SetParent(gear.transform);
+            runnerObject.transform.SetParent(gear.playerRideParent);
             runnerObject.transform.localPosition = Vector3.zero;
+            
+            runnerObject.animator.Play("Gear");
         }
 
         public override void Update()

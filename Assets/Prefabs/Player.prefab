@@ -446,6 +446,7 @@ MonoBehaviour:
   playerStats: {fileID: 11400000, guid: c1ce982eb355d144493b3abaaf9aaafb, type: 2}
   groundBoxcaster: {fileID: 7987906523235921473}
   interactor: {fileID: 6464767612512417140}
+  animator: {fileID: 5105755136759248350}
   stateDebugText: {fileID: 202731486869542458}
   showState: 1
 --- !u!50 &5897817986413981035
@@ -694,6 +695,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hampster
       objectReference: {fileID: 0}
+    - target: {fileID: 1160356261127867848, guid: 71a7d0c687eb80e49841e6c7f2124eec, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: a8c191e7c8317714794db8c435563225, type: 2}
     - target: {fileID: 7878350319992209165, guid: 71a7d0c687eb80e49841e6c7f2124eec, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -754,5 +759,10 @@ PrefabInstance:
 --- !u!4 &4293238031017314075 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: 71a7d0c687eb80e49841e6c7f2124eec, type: 3}
+  m_PrefabInstance: {fileID: 6251313912562874390}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &5105755136759248350 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1160356261127867848, guid: 71a7d0c687eb80e49841e6c7f2124eec, type: 3}
   m_PrefabInstance: {fileID: 6251313912562874390}
   m_PrefabAsset: {fileID: 0}
