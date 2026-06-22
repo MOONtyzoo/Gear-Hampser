@@ -1,10 +1,13 @@
+using Interactables;
 using StateMachine;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public partial class Player : MonoBehaviour
 {
     private StateMachine<StateKey, Player> stateMachine;
+    private HamsterState hamsterState;
     public enum StateKey
     {
         Hamster,
@@ -14,6 +17,11 @@ public partial class Player : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerStatsSO playerStats;
     [SerializeField] private Boxcaster groundBoxcaster;
+    [SerializeField] private Interactor interactor;
+
+    [Header("Debug")]
+    [SerializeField] private TextMeshPro stateDebugText;
+    [SerializeField] private bool showState;
 
     private InputAction moveAction;
     private Vector2 moveInput;
@@ -22,6 +30,7 @@ public partial class Player : MonoBehaviour
     private InputAction restartAction;
     
     private Rigidbody2D rbody;
+    private Gear riddenGear;
     
     private void Awake()
     {
@@ -39,7 +48,7 @@ public partial class Player : MonoBehaviour
     {
         stateMachine = new StateMachine<StateKey, Player>();
 
-        var hamsterState = new HamsterState(this);
+        hamsterState = new HamsterState(this);
         stateMachine.AddState(StateKey.Hamster, hamsterState);
         
         var gearState = new GearState(this);
@@ -50,6 +59,16 @@ public partial class Player : MonoBehaviour
 
     private void Update()
     {
+        if (interactAction.triggered)
+        {
+            interactor.Interact();
+        }
+
+        stateDebugText.transform.position = transform.position + Vector3.up * 1.4f;
+        stateDebugText.transform.rotation = Quaternion.identity;
+        stateDebugText.text = stateMachine.GetCurrentStateString();
+        stateDebugText.gameObject.SetActive(showState);
+        
         stateMachine.Update();
     }
 
@@ -57,5 +76,11 @@ public partial class Player : MonoBehaviour
     {
         moveInput = moveAction.ReadValue<Vector2>();
         stateMachine.FixedUpdate();
+    }
+
+    public void RideGear(Gear gear)
+    {
+        riddenGear = gear;
+        stateMachine.TransitionToState(StateKey.Gear);
     }
 }

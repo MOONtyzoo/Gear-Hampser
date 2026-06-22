@@ -4,6 +4,7 @@ namespace Interactables
 {
     public class Interactor : MonoBehaviour
     {
+        [SerializeField] private Player player;
         [SerializeField, Range(0.0f, 5.0f)] private float interactRadius = 1.0f;
         [SerializeField] private LayerMask layerMask;
         [SerializeField] private bool startActive = true;
@@ -41,7 +42,7 @@ namespace Interactables
 
         public void Interact()
         {
-            selectedInteractable?.Interact();
+            selectedInteractable?.Interact(player);
         }
 
         private IInteractable SearchForNearestInteractable()

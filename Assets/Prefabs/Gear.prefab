@@ -593,7 +593,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84726c53aee1f2e4dbf33a8dde4bb808, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gear
-  torque: 4
+  torque: 33
   text: {fileID: 8720306569569189232}
 --- !u!50 &5257450423522603194
 Rigidbody2D:

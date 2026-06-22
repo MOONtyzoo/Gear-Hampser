@@ -21,23 +21,18 @@ public class Gear : MonoBehaviour, IInteractable
     {
         text.transform.position = transform.position + Vector3.up * 2.0f;
         text.transform.rotation = Quaternion.identity;
-        
-        if (Keyboard.current.jKey.isPressed)
-        {
-            rbody.AddTorque(torque);
-            rbody.AddForce(Vector2.left * 0.1f);
-        }
-
-        if (Keyboard.current.lKey.isPressed)
-        {
-            rbody.AddTorque(-torque);
-            rbody.AddForce(Vector2.right * 0.1f);
-        }
     }
 
-    public void Interact()
+    public void Move(Vector2 moveInput)
     {
-        throw new System.NotImplementedException();
+        float finalTorque = -moveInput.x * torque;
+        rbody.AddTorque(finalTorque);
+        rbody.AddForce(moveInput * 0.1f);
+    }
+
+    public void Interact(Player player)
+    {
+        player.RideGear(this);
     }
 
     public void Select()

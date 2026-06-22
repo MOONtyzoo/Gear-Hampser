@@ -19,6 +19,8 @@ public partial class Player
 
         private bool isJumpBuffered;
         private float jumpBufferTimer;
+
+        public bool jumpOnEnter;
         
         public HamsterState(Player runnerObject) : base(runnerObject) { }
         
@@ -27,6 +29,12 @@ public partial class Player
             playerStats = runnerObject.playerStats;
             rbody = runnerObject.rbody;
             groundBoxcaster = runnerObject.groundBoxcaster;
+
+            if (jumpOnEnter)
+            {
+                Jump();
+                jumpOnEnter = false;
+            }
         }
 
         public override void Update()
@@ -36,7 +44,7 @@ public partial class Player
             
             jumpBufferTimer += Time.deltaTime;
             if (jumpBufferTimer >= playerStats.jumpBuffer) isJumpBuffered = false;
-            if (runnerObject.jumpAction.triggered) { isJumpBuffered = true; jumpBufferTimer = 0.0f; }
+            if (runnerObject.jumpAction.triggered) SetJumpBuffer();
         
             timeSinceLastJump += Time.deltaTime;
             
@@ -65,7 +73,9 @@ public partial class Player
         
         public override void Exit()
         {
-
+            isJumpBuffered = false;
+            timeSinceLastJump = 100.0f;
+            timeSinceLastGrounded = 100.0f;
         }
         
         private void ApplyMovementForceX(float targetVelocityX, float forceMultiplier)
@@ -86,6 +96,7 @@ public partial class Player
         
         private bool CanJump() => timeSinceLastGrounded <= playerStats.coyoteTime && timeSinceLastJump >= 0.15f;
         private bool IsGrounded() => groundBoxcaster.IsHitting();
+        public void SetJumpBuffer() { isJumpBuffered = true; jumpBufferTimer = 0.0f; }
         
         // Jump Settings based on https://www.desmos.com/calculator/eru1tmlz7m
         private void CalibrateJumpSettings()
