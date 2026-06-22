@@ -78,7 +78,6 @@ public class Player : MonoBehaviour
         rbody.linearVelocityY = jumpVelocity;
         timeSinceLastJump = 0.0f;
         timeSinceLastJumpInput = jumpBuffer + 0.1f;
-        print("Jump!");
     }
 
     // Jump Settings based on https://www.desmos.com/calculator/eru1tmlz7m
