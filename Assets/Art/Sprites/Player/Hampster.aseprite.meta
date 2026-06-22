@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5e6fa91503591824b86e3688f3cd9c4b
+guid: 71a7d0c687eb80e49841e6c7f2124eec
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -36,7 +36,7 @@ ScriptedImporter:
     spriteMeshType: 1
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 100
+    spritePixelsToUnits: 16
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -102,7 +102,7 @@ ScriptedImporter:
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
   importFileNodeState: 1
-  platformSettingsDirtyTick: 0
+  platformSettingsDirtyTick: 639176605521844680
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -129,17 +129,17 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Frame_0
     originalName: 
-    pivot: {x: 0.90909094, y: 0.33333334}
+    pivot: {x: 0.53333336, y: 0}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
-      y: 60
-      width: 77
-      height: 48
-    spriteID: 3c23eb39496a99943a9d123f1064b615
+      y: 22
+      width: 15
+      height: 11
+    spriteID: 93772d2951014a84abdfab7e8bf4033c
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -147,10 +147,10 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 60}
+    uvTransform: {x: 4, y: 22}
   - name: Frame_1
     originalName: 
-    pivot: {x: 0.89743596, y: 0.33333334}
+    pivot: {x: 0.5294118, y: 0}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -158,9 +158,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 78
-      height: 48
-    spriteID: 8cadc3bcb00cd504e9102e6c930ba457
+      width: 17
+      height: 10
+    spriteID: 23a4464132bd5064c817c25061d69e78
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -174,12 +174,12 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 2986980960
+      value0: 2345755466
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: Idle Test
+    name: Idle Test (1)
     layerFlags: 0
     layerType: 0
     blendMode: 0
@@ -188,28 +188,64 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: -60
-        y: -16
-        width: 77
-        height: 48
-      spriteId: 3c23eb39496a99943a9d123f1064b615
+        x: 2
+        y: 0
+        width: 15
+        height: 11
+      spriteId: 93772d2951014a84abdfab7e8bf4033c
     - name: Frame_1
       frameIndex: 1
       additiveSortOrder: 0
       cellRect:
-        x: -60
-        y: -16
-        width: 78
-        height: 48
-      spriteId: 8cadc3bcb00cd504e9102e6c930ba457
+        x: 1
+        y: 0
+        width: 17
+        height: 10
+      spriteId: 23a4464132bd5064c817c25061d69e78
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
     parentIndex: -1
   tileSets: []
-  platformSettings: []
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: WebGL
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
   canvasSize: {x: 20, y: 19}
-  previousTextureSize: {x: 128, y: 128}
+  previousTextureSize: {x: 32, y: 64}
