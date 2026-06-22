@@ -1,6 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/*
+ * TODO:
+ * 1. Faster downwards gravity
+ * 2. Variable jump height
+ * 3. Coyote Time
+ */
 public class Player : MonoBehaviour
 {
     [Header("References")]
