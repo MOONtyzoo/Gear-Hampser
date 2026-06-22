@@ -323,7 +323,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.83, y: 0.5}
+  m_Size: {x: 0.9375, y: 0.5}
   m_EdgeRadius: 0
 --- !u!1 &7739756032875739482
 GameObject:
