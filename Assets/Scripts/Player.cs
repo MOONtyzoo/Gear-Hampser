@@ -9,8 +9,8 @@ public class Player : MonoBehaviour
     [Header("Hampster Mode")]
     [SerializeField, Range(1.0f, 20.0f)] private float walkSpeed;
     [SerializeField, Range(1.0f, 50.0f)] private float walkAccel;
-    [SerializeField, Range(1.0f, 20.0f)] private float jumpForce;
-    [SerializeField, Range(0.5f, 5.0f)] private float gravityScale;
+    [SerializeField, Range(0.1f, 3.0f)] private float jumpDuration;
+    [SerializeField, Range(0.1f, 10.0f)] private float jumpHeight;
     [SerializeField, Range(0.0f, 1.0f)] private float jumpBuffer;
     
     private InputAction moveAction;
@@ -20,6 +20,8 @@ public class Player : MonoBehaviour
     private float timeSinceLastJump;
     private InputAction interactAction;
     private InputAction restartAction;
+
+    private float jumpVelocity;
     
     private Rigidbody2D rbody;
     
@@ -31,6 +33,13 @@ public class Player : MonoBehaviour
         restartAction = InputSystem.actions.FindAction("Player/Restart");
         
         rbody = GetComponent<Rigidbody2D>();
+        CalibrateJumpSettings();
+    }
+
+    private void OnValidate()
+    {
+        if (!rbody) rbody = GetComponent<Rigidbody2D>();
+        CalibrateJumpSettings();
     }
     
     private void Start()
@@ -44,14 +53,12 @@ public class Player : MonoBehaviour
         timeSinceLastJumpInput += Time.deltaTime;
         if (jumpAction.triggered) timeSinceLastJumpInput = 0.0f;
         if (timeSinceLastJumpInput <= jumpBuffer && CanJump()) Jump();
-        //print(timeSinceLastJump);
     }
 
     private void FixedUpdate()
     {
         moveInput = moveAction.ReadValue<Vector2>();
         ApplyMovementForceX(moveInput.x * walkSpeed, walkAccel);
-        rbody.gravityScale = gravityScale;
     }
     
     private void ApplyMovementForceX(float targetVelocityX, float forceMultiplier)
@@ -68,13 +75,25 @@ public class Player : MonoBehaviour
 
     private void Jump()
     {
-        rbody.linearVelocity *= new Vector2(1.0f, 0.0f);
-        rbody.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        rbody.linearVelocityY = jumpVelocity;
         timeSinceLastJump = 0.0f;
         timeSinceLastJumpInput = jumpBuffer + 0.1f;
         print("Jump!");
     }
-    
+
+    // Jump Settings based on https://www.desmos.com/calculator/eru1tmlz7m
+    private void CalibrateJumpSettings()
+    {
+        jumpVelocity = 4 * jumpHeight / jumpDuration;
+        float newGravity = -8 * jumpHeight / Mathf.Pow(jumpDuration, 2);
+        SetGravity(newGravity);
+    }
+
+    private void SetGravity(float newGravity)
+    {
+        rbody.gravityScale = newGravity / Physics2D.gravity.y;
+    }
+        
     private bool CanJump() => IsGrounded() && timeSinceLastJump >= 0.15f;
     private bool IsGrounded() => groundBoxcaster.IsHitting();
 }

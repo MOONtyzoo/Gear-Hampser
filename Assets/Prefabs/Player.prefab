@@ -142,8 +142,8 @@ MonoBehaviour:
   groundBoxcaster: {fileID: 7987906523235921473}
   walkSpeed: 5
   walkAccel: 15
-  jumpForce: 9
-  gravityScale: 2.5
+  jumpDuration: 0.96
+  jumpHeight: 3.5
   jumpBuffer: 0.17
 --- !u!50 &5897817986413981035
 Rigidbody2D:
@@ -160,7 +160,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 3.097038
   m_Material: {fileID: 6200000, guid: eb9ffd579f2e1fa4581332103750e1ff, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -171,7 +171,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 1
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &4037029504946321762
 BoxCollider2D:
   m_ObjectHideFlags: 0
