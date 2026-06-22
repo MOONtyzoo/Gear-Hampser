@@ -2157,7 +2157,7 @@ ScriptedImporter:
       y: 172
       width: 16
       height: 16
-    spriteID: 882c42b726ff00742bff6979bbf132d6
+    spriteID: e1f04bb4b2465ff4fbdecd6cf661dccc
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -2178,7 +2178,7 @@ ScriptedImporter:
       y: 196
       width: 16
       height: 16
-    spriteID: 1a4115f5878088b47846087a144db8e3
+    spriteID: 63da3b36cd22cc14eb162389ff403439
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -2506,13 +2506,13 @@ ScriptedImporter:
         x: 16
         y: 16
       name: Tileset_0_48
-      spriteId: 882c42b726ff00742bff6979bbf132d6
+      spriteId: e1f04bb4b2465ff4fbdecd6cf661dccc
     - tileId: 49
       size:
         x: 16
         y: 16
       name: Tileset_0_49
-      spriteId: 1a4115f5878088b47846087a144db8e3
+      spriteId: 63da3b36cd22cc14eb162389ff403439
     guid: -1102077067
   platformSettings:
   - name: DefaultTexturePlatform
