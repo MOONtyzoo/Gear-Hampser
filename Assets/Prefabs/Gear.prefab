@@ -594,6 +594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gear
   torque: 4
+  text: {fileID: 8720306569569189232}
 --- !u!50 &5257450423522603194
 Rigidbody2D:
   serializedVersion: 5

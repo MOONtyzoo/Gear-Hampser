@@ -477,10 +477,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4d0ccbae0848fa41933bc79f50cfef3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactables.Interactor
-  interactRadius: 1
+  interactRadius: 1.3
   layerMask:
     serializedVersion: 2
     m_Bits: 128
+  startActive: 1
 --- !u!1001 &6251313912562874390
 PrefabInstance:
   m_ObjectHideFlags: 0
