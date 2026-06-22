@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 631d679c32711b24aaff4afba2aa4b00, type: 3}
+  m_Name: PlayerSO
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSO
+  walkSpeed: 5
+  walkAccel: 15
+  jumpDuration: 1.02
+  jumpHeight: 4.03
+  jumpCutoff: 0.443
+  downGravMult: 1.7
+  jumpBuffer: 0.17
+  coyoteTime: 0.14
