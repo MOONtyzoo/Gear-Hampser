@@ -8420,8 +8420,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 519420032}
-  - component: {fileID: 519420031}
   - component: {fileID: 519420033}
+  - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   m_Layer: 0
@@ -8561,7 +8561,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a87a7bda279fc604f8c600617f8f1675, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
-  roomTransitionSpeed: 5
+  roomTransitionDuration: 1.4
 --- !u!1 &593113981
 GameObject:
   m_ObjectHideFlags: 0

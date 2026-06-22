@@ -45,7 +45,7 @@ public class Level : MonoBehaviour
     private void Start()
     {
         cameraController.SetZoom(roomHeightInTiles);
-        cameraController.SetTargetPosition(RoomToWorldPosition(currentRoomPosition));
+        cameraController.TransitionToPosition(RoomToWorldPosition(currentRoomPosition));
     }
 
     private void Update()
@@ -54,7 +54,7 @@ public class Level : MonoBehaviour
         if (roomPosition != currentRoomPosition)
         {
             currentRoomPosition = roomPosition;
-            cameraController.SetTargetPosition(RoomToWorldPosition(currentRoomPosition));
+            cameraController.TransitionToPosition(RoomToWorldPosition(currentRoomPosition));
         }
     }
 

@@ -1,31 +1,45 @@
+using System.Collections;
 using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
     private Camera camera;
     
-    [SerializeField] private float roomTransitionSpeed = 10.0f;
+    [SerializeField] private float roomTransitionDuration = 10.0f;
 
-    private Vector2 targetPosition;
+    private Coroutine roomTransitionRoutine;
 
     private void Awake()
     {
         camera = GetComponent<Camera>();
     }
 
-    private void Update()
+    public void TransitionToPosition(Vector2 newPosition)
     {
-        Vector2 newPosition2D = Vector2.Lerp(transform.position, targetPosition, roomTransitionSpeed * Time.deltaTime);
-        transform.position = new Vector3(newPosition2D.x, newPosition2D.y, -10.0f);
+        if (roomTransitionRoutine != null) StopCoroutine(roomTransitionRoutine);
+        roomTransitionRoutine = StartCoroutine(TransitionToPositionRoutine(newPosition));
     }
 
-    public void SetTargetPosition(Vector2 position)
+    private IEnumerator TransitionToPositionRoutine(Vector2 newPosition)
     {
-        targetPosition = position;
+        float timer = 0.0f;
+        float t = 0.0f;
+
+        Vector2 oldPosition = transform.position;
+        
+        while (timer < roomTransitionDuration)
+        {
+            timer += Time.deltaTime;
+            t = easeInOutSin(timer / roomTransitionDuration);
+            Vector2 position2D = Vector2.Lerp(oldPosition, newPosition, t);
+            transform.position = new Vector3(position2D.x, position2D.y, -10.0f);
+            yield return null;
+        }
+        
+        roomTransitionRoutine = null;
     }
+
+    private float easeInOutSin(float x) => -(Mathf.Cos(Mathf.PI * x) - 1.0f) / 2.0f;
     
-    public void SetZoom(float zoom)
-    {
-        camera.orthographicSize = zoom / 2;
-    }
+    public void SetZoom(float zoom)  => camera.orthographicSize = zoom / 2;
 }
