@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 public class Boxcaster : MonoBehaviour
@@ -42,6 +43,7 @@ public class Boxcaster : MonoBehaviour
     {
         Vector2 bottomLeftCorner = (Vector2)transform.position - 0.5f * (Vector2)transform.localScale;
         Vector2 topRightCorner = (Vector2)transform.position + 0.5f * (Vector2)transform.localScale;
-        return Physics2D.OverlapArea(bottomLeftCorner, topRightCorner, groundLayer);
+        Collider2D[] overlappedColliders = Physics2D.OverlapAreaAll(bottomLeftCorner, topRightCorner, groundLayer);
+        return overlappedColliders.Any(overlappedCollider => !overlappedCollider.isTrigger);
     }
 }
