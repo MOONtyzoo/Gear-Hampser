@@ -5,5 +5,6 @@
         public void Interact(Player player);
         public void Select();
         public void Deselect();
+        public bool CanInteract();
     }
 }

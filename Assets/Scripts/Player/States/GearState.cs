@@ -20,6 +20,7 @@ public partial class Player
             runnerObject.transform.SetParent(gear.playerRideParent);
             runnerObject.transform.localPosition = Vector3.zero;
             
+            runnerObject.interactor.ResetExcludedTags();
             runnerObject.interactor.ExcludeTag("Gear");
 
             runnerObject.visual.SetActive(false);
@@ -58,8 +59,6 @@ public partial class Player
             runnerObject.transform.SetParent(null);
             runnerObject.transform.rotation = Quaternion.identity;
             runnerObject.rbody.linearVelocity = gear.GetComponent<Rigidbody2D>().linearVelocity;
-            
-            runnerObject.interactor.ResetExcludedTags();
             
             runnerObject.visual.SetActive(true);
             gear.HideGearHampsterSprite();

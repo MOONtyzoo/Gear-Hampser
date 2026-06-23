@@ -67,6 +67,8 @@ public class Gear : MonoBehaviour, IInteractable
         text.gameObject.SetActive(false);
         outlineSprite.enabled = false;
     }
+    
+    public bool CanInteract() => true;
 
     public void EnablePlayerHitbox(Player player)
     {

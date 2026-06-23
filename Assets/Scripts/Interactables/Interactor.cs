@@ -57,27 +57,30 @@ namespace Interactables
         {
             Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, interactRadius, layerMask);
             
-            Collider2D nearestCollider = null;
+            IInteractable nearestInteractable = null;
             float nearestDistance = Mathf.Infinity;
             
-            foreach (Collider2D collider in colliders)
+            foreach (Collider2D overlappedCollider in colliders)
             {
-                if (excludedTags.Contains(collider.gameObject.tag)) continue;
-                float distance = Vector3.Distance(transform.position, collider.transform.position);
-                if (distance < nearestDistance)
+                if (excludedTags.Contains(overlappedCollider.gameObject.tag)) continue;
+                if (overlappedCollider.TryGetComponent(out IInteractable interactable))
                 {
-                    nearestCollider = collider;
-                    nearestDistance = distance;
+                    if (!interactable.CanInteract()) continue;
+                    
+                    float distance = Vector3.Distance(transform.position, overlappedCollider.transform.position);
+                    if (distance < nearestDistance)
+                    {
+                        nearestInteractable = interactable;
+                        nearestDistance = distance;
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning($"{overlappedCollider.gameObject.name} is on the Interactable layer, but does not implement IInteractable!", overlappedCollider.gameObject);
                 }
             }
             
-            if (!nearestCollider) return null;
-            
-            if (nearestCollider.TryGetComponent(out IInteractable interactable)) return interactable;
-            
-            Debug.LogWarning($"{nearestCollider.gameObject.name} is on the Interactable layer, but does not implement IInteractable!", nearestCollider.gameObject);
-            return null;
-            
+            return nearestInteractable;
         }
 
         private void OnDrawGizmosSelected()
