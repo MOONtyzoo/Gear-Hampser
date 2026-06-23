@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Interactables;
 using TMPro;
 using UnityEngine;
@@ -9,6 +10,12 @@ public class Gear : MonoBehaviour, IInteractable
     [SerializeField] private TextMeshPro text;
     [SerializeField] public Transform playerRideParent;
 
+    [Header("Animation")]
+    [SerializeField] private SpriteRenderer gearSprite;
+    [SerializeField] private SpriteRenderer outlineSprite;
+    [SerializeField] private List<Sprite> gearSprites;
+    [SerializeField] private List<Sprite> outlineSprites;
+
     private Rigidbody2D rbody;
     
     private void Awake()
@@ -16,6 +23,11 @@ public class Gear : MonoBehaviour, IInteractable
         rbody = GetComponent<Rigidbody2D>();
         
         Deselect();
+    }
+
+    private void Update()
+    {
+        CalculateGearSprites();
     }
 
     public void Move(Vector2 moveInput)
@@ -33,10 +45,25 @@ public class Gear : MonoBehaviour, IInteractable
     public void Select()
     {
         text.gameObject.SetActive(true);
+        outlineSprite.enabled = true;
     }
 
     public void Deselect()
     {
         text.gameObject.SetActive(false);
+        outlineSprite.enabled = false;
+    }
+
+    private void CalculateGearSprites()
+    {
+        int numFrames = gearSprites.Count;
+
+        float rotation = (rbody.rotation + 180.0f / numFrames) % 360.0f;
+        if (rotation < 0) rotation = 360.0f + rotation;
+
+        int selectedFrame = Mathf.FloorToInt(rotation * numFrames / 360.0f);
+        
+        gearSprite.sprite = gearSprites[selectedFrame];
+        outlineSprite.sprite = outlineSprites[selectedFrame];
     }
 }

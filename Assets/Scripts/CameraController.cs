@@ -16,7 +16,8 @@ public class CameraController : MonoBehaviour
 
     public void TransitionToPosition(Vector2 newPosition)
     {
-        roomTransitionRoutine ??= StartCoroutine(TransitionToPositionRoutine(newPosition));
+        if (roomTransitionRoutine != null) StopCoroutine(roomTransitionRoutine);
+        roomTransitionRoutine = StartCoroutine(TransitionToPositionRoutine(newPosition));
     }
 
     private IEnumerator TransitionToPositionRoutine(Vector2 newPosition)
@@ -32,7 +33,7 @@ public class CameraController : MonoBehaviour
             t = easeInOutSin(timer / roomTransitionDuration);
             Vector2 position2D = Vector2.Lerp(oldPosition, newPosition, t);
             transform.position = new Vector3(position2D.x, position2D.y, -10.0f);
-            yield return null;
+            yield return new WaitForEndOfFrame();
         }
         
         roomTransitionRoutine = null;
