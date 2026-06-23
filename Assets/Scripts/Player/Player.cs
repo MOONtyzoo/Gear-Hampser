@@ -22,6 +22,7 @@ public partial class Player : MonoBehaviour
     [SerializeField] private Interactor interactor;
     [SerializeField] private GameObject visual;
     [SerializeField] private Animator animator;
+    [SerializeField] private ParticleSystem poofParticlesPrefab;
 
     [Header("Debug")]
     [SerializeField] private TextMeshPro stateDebugText;
@@ -31,7 +32,6 @@ public partial class Player : MonoBehaviour
     private Vector2 moveInput;
     private InputAction jumpAction;
     private InputAction interactAction;
-    private InputAction restartAction;
     
     private Rigidbody2D rbody;
     private Gear riddenGear;
@@ -43,7 +43,6 @@ public partial class Player : MonoBehaviour
         moveAction = InputSystem.actions.FindAction("Player/Move");
         jumpAction = InputSystem.actions.FindAction("Player/Jump");
         interactAction = InputSystem.actions.FindAction("Player/Interact");
-        restartAction = InputSystem.actions.FindAction("Player/Restart");
 
         rbody = GetComponent<Rigidbody2D>();
         
@@ -66,7 +65,6 @@ public partial class Player : MonoBehaviour
     private void Update()
     {
         if (interactAction.triggered) interactor.Interact();
-        if (restartAction.triggered) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         
         stateDebugText.text = stateMachine.GetCurrentStateString();
         stateDebugText.gameObject.SetActive(showState);
@@ -94,6 +92,7 @@ public partial class Player : MonoBehaviour
     
     public void Die()
     {
+        Instantiate(poofParticlesPrefab, transform.position, Quaternion.Euler(-90.0f, 0.0f, 0.0f));
         stateMachine.TransitionToState(StateKey.Hamster);
         Destroy(gameObject);
     }

@@ -448,6 +448,7 @@ MonoBehaviour:
   interactor: {fileID: 6464767612512417140}
   visual: {fileID: 994056909356587929}
   animator: {fileID: 4143014043480852556}
+  poofParticlesPrefab: {fileID: 3624734290355330244, guid: 819a3dc1cf4ab0543ad8a109e31b8ff8, type: 3}
   stateDebugText: {fileID: 202731486869542458}
   showState: 1
 --- !u!50 &5897817986413981035

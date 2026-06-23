@@ -1,6 +1,7 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class Level : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class Level : MonoBehaviour
     
     private Player player;
     private CameraController cameraController;
+    private InputAction restartAction;
     
     private Vector2 currentRoomPosition;
 
@@ -35,6 +37,8 @@ public class Level : MonoBehaviour
             Destroy(this);
         }
         
+        restartAction = InputSystem.actions.FindAction("Player/Restart");
+        
         player = GameObject.FindGameObjectWithTag("Player")?.GetComponent<Player>();
         if (player == null) Debug.LogError("This level needs a player!", this);
         
@@ -50,6 +54,8 @@ public class Level : MonoBehaviour
 
     private void Update()
     {
+        if (restartAction.triggered) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        
         if (!player) return;
         Vector2 roomPosition = WorldToRoomPosition(player.transform.position);
         if (roomPosition != currentRoomPosition)
