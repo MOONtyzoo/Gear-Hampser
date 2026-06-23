@@ -14,10 +14,12 @@ public class CameraController : MonoBehaviour
         cam = GetComponent<Camera>();
     }
 
-    public void TransitionToPosition(Vector2 newPosition)
+    public void TransitionToPosition(Vector2 newPosition, bool instant = false)
     {
         if (roomTransitionRoutine != null) StopCoroutine(roomTransitionRoutine);
-        roomTransitionRoutine = StartCoroutine(TransitionToPositionRoutine(newPosition));
+        
+        if (instant) transform.position = new Vector3(newPosition.x, newPosition.y, -10.0f);
+        else roomTransitionRoutine = StartCoroutine(TransitionToPositionRoutine(newPosition));
     }
 
     private IEnumerator TransitionToPositionRoutine(Vector2 newPosition)

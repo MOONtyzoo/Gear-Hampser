@@ -52,6 +52,7 @@ public class WarpPipe : MonoBehaviour
         Rigidbody2D playerRbody = player.GetComponent<Rigidbody2D>();
         playerRbody.position = connectedWarpPipe.teleportTransform.position;
         player.ClearTrail();
+        Level.Instance.UpdateRoomPosition(instant: true);
         
         Vector4 transformedVelocity = new Vector4(playerRbody.linearVelocityX, playerRbody.linearVelocityY, 0.0f, 0.0f);
         transformedVelocity = transform.InverseTransformDirection(transformedVelocity);

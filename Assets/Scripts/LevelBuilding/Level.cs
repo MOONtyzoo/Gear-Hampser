@@ -14,6 +14,7 @@ public class Level : MonoBehaviour
     [SerializeField] private List<Vector2> roomPositions;
     
     private Player player;
+    private Rigidbody2D playerRbody;
     private CameraController cameraController;
     private InputAction restartAction;
     
@@ -41,6 +42,7 @@ public class Level : MonoBehaviour
         
         player = GameObject.FindGameObjectWithTag("Player")?.GetComponent<Player>();
         if (player == null) Debug.LogError("This level needs a player!", this);
+        else playerRbody = player.GetComponent<Rigidbody2D>();
         
         cameraController = GameObject.FindGameObjectWithTag("MainCamera")?.GetComponent<CameraController>();
         if (cameraController == null) Debug.LogError("This level needs a cameraController!", this);
@@ -55,13 +57,17 @@ public class Level : MonoBehaviour
     private void Update()
     {
         if (restartAction.triggered) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        
+        UpdateRoomPosition();
+    }
+
+    public void UpdateRoomPosition(bool instant = false)
+    {
         if (!player) return;
-        Vector2 roomPosition = WorldToRoomPosition(player.transform.position);
+        Vector2 roomPosition = WorldToRoomPosition(playerRbody.position);
         if (roomPosition != currentRoomPosition)
         {
             currentRoomPosition = roomPosition;
-            cameraController.TransitionToPosition(RoomToWorldPosition(currentRoomPosition));
+            cameraController.TransitionToPosition(RoomToWorldPosition(currentRoomPosition), instant);
         }
     }
 
