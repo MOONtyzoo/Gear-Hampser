@@ -517,11 +517,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84726c53aee1f2e4dbf33a8dde4bb808, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gear
+  playerStats: {fileID: 11400000, guid: c1ce982eb355d144493b3abaaf9aaafb, type: 2}
   text: {fileID: 8720306569569189232}
   playerRideParent: {fileID: 5262351974458996838}
   animator: {fileID: 735849958407306409}
   playerHitbox: {fileID: 6489080521711922029}
-  torque: 33
   gearSprite: {fileID: 322376131791088601}
   outlineSprite: {fileID: 5465110916723286249}
   hampsterFrontSprite: {fileID: 3215105070751306315}

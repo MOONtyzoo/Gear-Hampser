@@ -12,6 +12,12 @@ public class PlayerStatsSO : ScriptableObject
     [SerializeField, Range(0.0f, 1.0f)] public float jumpCutoff;
     [Tooltip("Multiplies gravity when falling")]
     [SerializeField, Range(1.0f, 10.0f)] public float downGravMult;
+
+    [Header("Gear Mode")]
+    [SerializeField, Range(0.5f, 10.0f)] public float gearGravityScale;
+    [SerializeField] public float gearTorque;
+    [SerializeField] public float gearDamping;
+    [SerializeField] public PhysicsMaterial2D gearPhysicsMat;
     
     [Header("Assists")]
     [Tooltip("How much time the jump input is buffered for. Useful for pressing a jump input just before landing on ground.")]

@@ -7,13 +7,11 @@ using UnityEngine.InputSystem;
 public class Gear : MonoBehaviour, IInteractable
 {
     [Header("References")]
+    [SerializeField] private PlayerStatsSO playerStats;
     [SerializeField] private TextMeshPro text;
     [SerializeField] public Transform playerRideParent;
     [SerializeField] private Animator animator;
     [SerializeField] private Hitbox playerHitbox;
-    
-    [Header("Movement")]
-    [SerializeField] private float torque;
 
     [Header("Animation")]
     [SerializeField] private SpriteRenderer gearSprite;
@@ -29,6 +27,7 @@ public class Gear : MonoBehaviour, IInteractable
     private void Awake()
     {
         rbody = GetComponent<Rigidbody2D>();
+        rbody.sharedMaterial = playerStats.gearPhysicsMat;
         
         DisablePlayerHitbox(null);
         Deselect();
@@ -36,12 +35,14 @@ public class Gear : MonoBehaviour, IInteractable
 
     private void Update()
     {
+        rbody.gravityScale = playerStats.gearGravityScale;
+        rbody.angularDamping = playerStats.gearDamping;
         CalculateGearSprites();
     }
 
     public void Move(Vector2 moveInput)
     {
-        float finalTorque = -moveInput.x * torque;
+        float finalTorque = -moveInput.x * playerStats.gearTorque;
         rbody.AddTorque(finalTorque);
         rbody.AddForce(moveInput * 0.1f);
     }
