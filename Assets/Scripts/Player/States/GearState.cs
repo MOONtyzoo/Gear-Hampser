@@ -20,14 +20,15 @@ public partial class Player
             runnerObject.transform.SetParent(gear.playerRideParent);
             runnerObject.transform.localPosition = Vector3.zero;
             
-            runnerObject.animator.Play("Gear");
-            
             runnerObject.interactor.ExcludeTag("Gear");
+
+            runnerObject.visual.SetActive(false);
+            gear.ShowGearHampsterSprite();
         }
 
         public override void Update()
         {
-            
+            gear.SetAnimationBlendX(runnerObject.animInputBlendX);
         }
 
         public override void FixedUpdate()
@@ -58,6 +59,9 @@ public partial class Player
             runnerObject.rbody.linearVelocity = gear.GetComponent<Rigidbody2D>().linearVelocity;
             
             runnerObject.interactor.ResetExcludedTags();
+            
+            runnerObject.visual.SetActive(true);
+            gear.HideGearHampsterSprite();
         }
     }
 }

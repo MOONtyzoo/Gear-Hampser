@@ -446,6 +446,7 @@ MonoBehaviour:
   playerStats: {fileID: 11400000, guid: c1ce982eb355d144493b3abaaf9aaafb, type: 2}
   groundBoxcaster: {fileID: 7987906523235921473}
   interactor: {fileID: 6464767612512417140}
+  visual: {fileID: 994056909356587929}
   animator: {fileID: 4143014043480852556}
   stateDebugText: {fileID: 202731486869542458}
   showState: 1

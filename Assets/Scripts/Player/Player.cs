@@ -18,6 +18,7 @@ public partial class Player : MonoBehaviour
     [SerializeField] private PlayerStatsSO playerStats;
     [SerializeField] private Boxcaster groundBoxcaster;
     [SerializeField] private Interactor interactor;
+    [SerializeField] private GameObject visual;
     [SerializeField] private Animator animator;
 
     [Header("Debug")]
@@ -33,7 +34,7 @@ public partial class Player : MonoBehaviour
     private Rigidbody2D rbody;
     private Gear riddenGear;
 
-    private float AnimInputBlendX;
+    private float animInputBlendX;
     
     private void Awake()
     {
@@ -91,9 +92,9 @@ public partial class Player : MonoBehaviour
     {
         float inputX = moveInput.x;
         float walkBlendTarget = moveInput.x == 0 ? 0 : moveInput.x / Mathf.Abs(moveInput.x);
-        AnimInputBlendX = Mathf.Lerp(AnimInputBlendX, walkBlendTarget, Time.deltaTime * 8);
+        animInputBlendX = Mathf.Lerp(animInputBlendX, walkBlendTarget, Time.deltaTime * 8);
         
         animator.SetBool("IsMoving", moveInput.x != 0);
-        animator.SetFloat("InputBlendX", AnimInputBlendX);
+        animator.SetFloat("InputBlendX", animInputBlendX);
     }
 }

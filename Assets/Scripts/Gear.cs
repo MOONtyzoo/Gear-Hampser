@@ -6,13 +6,19 @@ using UnityEngine.InputSystem;
 
 public class Gear : MonoBehaviour, IInteractable
 {
-    [SerializeField] private float torque;
+    [Header("References")]
     [SerializeField] private TextMeshPro text;
     [SerializeField] public Transform playerRideParent;
+    [SerializeField] private Animator animator;
+    
+    [Header("Movement")]
+    [SerializeField] private float torque;
 
     [Header("Animation")]
     [SerializeField] private SpriteRenderer gearSprite;
     [SerializeField] private SpriteRenderer outlineSprite;
+    [SerializeField] private SpriteRenderer hampsterFrontSprite;
+    [SerializeField] private SpriteRenderer hampsterBackSprite;
     [SerializeField] private List<Sprite> gearSprites;
     [SerializeField] private List<Sprite> outlineSprites;
 
@@ -53,6 +59,20 @@ public class Gear : MonoBehaviour, IInteractable
         text.gameObject.SetActive(false);
         outlineSprite.enabled = false;
     }
+
+    public void ShowGearHampsterSprite()
+    {
+        hampsterFrontSprite.enabled = true;
+        hampsterBackSprite.enabled = true;
+    }
+
+    public void HideGearHampsterSprite()
+    {
+        hampsterFrontSprite.enabled = false;
+        hampsterBackSprite.enabled = false;
+    }
+    
+    public void SetAnimationBlendX(float inputBlendX) => animator.SetFloat("InputBlendX", inputBlendX);
 
     private void CalculateGearSprites()
     {
