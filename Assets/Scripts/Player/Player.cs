@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Interactables;
 using StateMachine;
 using TMPro;
@@ -113,7 +114,23 @@ public partial class Player : MonoBehaviour
         stateMachine.TransitionToState(StateKey.Gear);
     }
 
-    public void ClearTrail() => trail.Clear();
+    public void ClearTrail()
+    {
+        trail.Clear();
+        trail.enabled = false;
+        StartCoroutine(ClearTrailCoroutine());
+    }
+        
+    private IEnumerator ClearTrailCoroutine()
+    {
+        trail.Clear();
+        for (int i = 0; i < 12; i++)
+        {
+            yield return new WaitForEndOfFrame();
+            trail.Clear();
+        }
+        trail.enabled = true;
+    }
 
     private void HandleAnimations()
     {
