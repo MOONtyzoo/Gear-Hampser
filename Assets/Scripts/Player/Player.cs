@@ -3,6 +3,7 @@ using StateMachine;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public partial class Player : MonoBehaviour
 {
@@ -63,10 +64,8 @@ public partial class Player : MonoBehaviour
 
     private void Update()
     {
-        if (interactAction.triggered)
-        {
-            interactor.Interact();
-        }
+        if (interactAction.triggered) interactor.Interact();
+        if (restartAction.triggered) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         
         stateDebugText.text = stateMachine.GetCurrentStateString();
         stateDebugText.gameObject.SetActive(showState);

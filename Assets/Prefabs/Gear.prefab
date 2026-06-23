@@ -89,7 +89,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1821200861918574271
 GameObject:
@@ -443,14 +443,15 @@ MonoBehaviour:
   - {fileID: -8338920504688751373, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
   - {fileID: 6423308755782022415, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
   outlineSprites:
-  - {fileID: 2875947618579284476, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
-  - {fileID: 6606631965336229067, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
-  - {fileID: 2592517483163106687, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
-  - {fileID: -4273158572477327283, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
-  - {fileID: 6779226635052154081, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
-  - {fileID: -9189564614098405567, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
-  - {fileID: -3417998838575711022, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
-  - {fileID: -7855488961077414182, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
+  - {fileID: -5331388970507693248, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
+  - {fileID: 4931989396786533346, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
+  - {fileID: -4732308821474480521, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
+  - {fileID: 7541279634956184226, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
+  - {fileID: -6389499627920743533, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
+  - {fileID: -2105469035270251844, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
+  - {fileID: -3800970705300872454, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
+  - {fileID: 4981135576813274389, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
+  rotationSpeedAdjustment: 1.7
 --- !u!50 &5257450423522603194
 Rigidbody2D:
   serializedVersion: 5

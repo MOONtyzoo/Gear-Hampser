@@ -21,6 +21,7 @@ public class Gear : MonoBehaviour, IInteractable
     [SerializeField] private SpriteRenderer hampsterBackSprite;
     [SerializeField] private List<Sprite> gearSprites;
     [SerializeField] private List<Sprite> outlineSprites;
+    [SerializeField, Range(1.0f, 3.0f)] private float rotationSpeedAdjustment = 1.0f;
 
     private Rigidbody2D rbody;
     
@@ -78,7 +79,7 @@ public class Gear : MonoBehaviour, IInteractable
     {
         int numFrames = gearSprites.Count;
 
-        float rotation = (rbody.rotation + 180.0f / numFrames) % 360.0f;
+        float rotation = (rbody.rotation*rotationSpeedAdjustment + 180.0f / numFrames) % 360.0f;
         if (rotation < 0) rotation = 360.0f + rotation;
 
         int selectedFrame = Mathf.FloorToInt(rotation * numFrames / 360.0f);
