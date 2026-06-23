@@ -50,6 +50,7 @@ public class Level : MonoBehaviour
 
     private void Update()
     {
+        if (!player) return;
         Vector2 roomPosition = WorldToRoomPosition(player.transform.position);
         if (roomPosition != currentRoomPosition)
         {

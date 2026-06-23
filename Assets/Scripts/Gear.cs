@@ -10,6 +10,7 @@ public class Gear : MonoBehaviour, IInteractable
     [SerializeField] private TextMeshPro text;
     [SerializeField] public Transform playerRideParent;
     [SerializeField] private Animator animator;
+    [SerializeField] private Hitbox playerHitbox;
     
     [Header("Movement")]
     [SerializeField] private float torque;
@@ -29,6 +30,7 @@ public class Gear : MonoBehaviour, IInteractable
     {
         rbody = GetComponent<Rigidbody2D>();
         
+        DisablePlayerHitbox(null);
         Deselect();
     }
 
@@ -59,6 +61,18 @@ public class Gear : MonoBehaviour, IInteractable
     {
         text.gameObject.SetActive(false);
         outlineSprite.enabled = false;
+    }
+
+    public void EnablePlayerHitbox(Player player)
+    {
+        playerHitbox.gameObject.SetActive(true);
+        playerHitbox.OnHit += player.Die;
+    }
+
+    public void DisablePlayerHitbox(Player player)
+    {
+        playerHitbox.gameObject.SetActive(false);
+        if (player != null) playerHitbox.OnHit -= player.Die;
     }
 
     public void ShowGearHampsterSprite()

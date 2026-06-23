@@ -1,3 +1,4 @@
+using System;
 using Interactables;
 using StateMachine;
 using TMPro;
@@ -79,6 +80,22 @@ public partial class Player : MonoBehaviour
     {
         moveInput = moveAction.ReadValue<Vector2>();
         stateMachine.FixedUpdate();
+    }
+    
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Hazard")) Die();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Hazard")) Die();
+    }
+    
+    public void Die()
+    {
+        stateMachine.TransitionToState(StateKey.Hamster);
+        Destroy(gameObject);
     }
 
     public void RideGear(Gear gear)

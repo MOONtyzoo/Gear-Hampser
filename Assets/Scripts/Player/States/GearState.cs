@@ -24,6 +24,7 @@ public partial class Player
 
             runnerObject.visual.SetActive(false);
             gear.ShowGearHampsterSprite();
+            gear.EnablePlayerHitbox(runnerObject);
         }
 
         public override void Update()
@@ -62,6 +63,7 @@ public partial class Player
             
             runnerObject.visual.SetActive(true);
             gear.HideGearHampsterSprite();
+            gear.DisablePlayerHitbox(runnerObject);
         }
     }
 }

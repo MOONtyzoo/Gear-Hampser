@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
-    private Camera camera;
+    private Camera cam;
     
     [SerializeField] private float roomTransitionDuration = 10.0f;
 
@@ -11,7 +11,7 @@ public class CameraController : MonoBehaviour
 
     private void Awake()
     {
-        camera = GetComponent<Camera>();
+        cam = GetComponent<Camera>();
     }
 
     public void TransitionToPosition(Vector2 newPosition)
@@ -41,5 +41,5 @@ public class CameraController : MonoBehaviour
 
     private float easeInOutSin(float x) => -(Mathf.Cos(Mathf.PI * x) - 1.0f) / 2.0f;
     
-    public void SetZoom(float zoom)  => camera.orthographicSize = zoom / 2;
+    public void SetZoom(float zoom)  => cam.orthographicSize = zoom / 2;
 }
