@@ -122,7 +122,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Jump
-  m_Speed: 1
+  m_Speed: 50000
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 2946882916371519652}
@@ -416,7 +416,7 @@ BlendTree:
     m_Motion: {fileID: -1766511436794717249, guid: 5ef2576e66c34c842acf467b98e4572b, type: 3}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
-    m_TimeScale: 1
+    m_TimeScale: 2
     m_CycleOffset: 0
     m_DirectBlendParameter: Blend
     m_Mirror: 0
