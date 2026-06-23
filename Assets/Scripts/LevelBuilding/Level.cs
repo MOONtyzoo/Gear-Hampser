@@ -67,7 +67,10 @@ public class Level : MonoBehaviour
         if (roomPosition != currentRoomPosition)
         {
             currentRoomPosition = roomPosition;
-            cameraController.TransitionToPosition(RoomToWorldPosition(currentRoomPosition), instant);
+            if (roomPositions.Contains(currentRoomPosition))
+            {
+                cameraController.TransitionToPosition(RoomToWorldPosition(currentRoomPosition), instant);
+            }
         }
     }
 
