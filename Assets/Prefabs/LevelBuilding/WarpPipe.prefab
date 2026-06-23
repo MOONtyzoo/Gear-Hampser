@@ -78,9 +78,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cff14f56dc30a244c9520b056b18bfe0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarpPipe
-  color: 0
-  teleportTransform: {fileID: 6113708084782563778}
   spriteRenderer: {fileID: 1590331676385320216}
+  teleportTransform: {fileID: 6113708084782563778}
+  color: 0
+  minWarpVelocityH: 25
+  minWarpVelocityV: 10
+  warpVelocityCarry: 0.78
+  warpCooldown: 0.5
   colorSprites:
   - {fileID: -3716252325493518960, guid: c71d77d373cf5a4498af71a32138f583, type: 3}
   - {fileID: -6298922074438946006, guid: c71d77d373cf5a4498af71a32138f583, type: 3}
@@ -115,7 +119,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

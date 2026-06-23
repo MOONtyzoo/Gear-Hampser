@@ -23,6 +23,7 @@ public partial class Player : MonoBehaviour
     [SerializeField] private GameObject visual;
     [SerializeField] private Animator animator;
     [SerializeField] private ParticleSystem poofParticlesPrefab;
+    [SerializeField] private TrailRenderer trail;
 
     [Header("Debug")]
     [SerializeField] private TextMeshPro stateDebugText;
@@ -85,9 +86,18 @@ public partial class Player : MonoBehaviour
         if (other.gameObject.CompareTag("Hazard")) Die();
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerStay2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Hazard")) Die();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("WarpPipe"))
+        {
+            WarpPipe pipe = other.GetComponent<WarpPipe>();
+            if (!pipe.IsOnCooldown()) pipe.WarpPlayer(this);
+        }
     }
     
     public void Die()
@@ -102,6 +112,8 @@ public partial class Player : MonoBehaviour
         riddenGear = gear;
         stateMachine.TransitionToState(StateKey.Gear);
     }
+
+    public void ClearTrail() => trail.Clear();
 
     private void HandleAnimations()
     {
