@@ -21,6 +21,8 @@ public partial class Player
             runnerObject.transform.localPosition = Vector3.zero;
             
             runnerObject.animator.Play("Gear");
+            
+            runnerObject.interactor.ExcludeTag("Gear");
         }
 
         public override void Update()
@@ -54,6 +56,8 @@ public partial class Player
             runnerObject.transform.SetParent(null);
             runnerObject.transform.rotation = Quaternion.identity;
             runnerObject.rbody.linearVelocity = gear.GetComponent<Rigidbody2D>().linearVelocity;
+            
+            runnerObject.interactor.ResetExcludedTags();
         }
     }
 }

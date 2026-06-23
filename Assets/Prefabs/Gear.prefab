@@ -391,7 +391,7 @@ GameObject:
   - component: {fileID: 205048345217231577}
   m_Layer: 7
   m_Name: Gear
-  m_TagString: Untagged
+  m_TagString: Gear
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

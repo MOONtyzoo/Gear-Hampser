@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Interactables
@@ -11,6 +13,8 @@ namespace Interactables
         
         private IInteractable selectedInteractable;
         private bool isActive;
+        
+        private List<String> excludedTags = new List<String>();
 
         private void Awake()
         {
@@ -45,6 +49,10 @@ namespace Interactables
             selectedInteractable?.Interact(player);
         }
 
+        public void ExcludeTag(String tag) => excludedTags.Add(tag);
+        public void IncludeTag(String tag) => excludedTags.Remove(tag);
+        public void ResetExcludedTags() => excludedTags.Clear();
+
         private IInteractable SearchForNearestInteractable()
         {
             Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, interactRadius, layerMask);
@@ -54,6 +62,7 @@ namespace Interactables
             
             foreach (Collider2D collider in colliders)
             {
+                if (excludedTags.Contains(collider.gameObject.tag)) continue;
                 float distance = Vector3.Distance(transform.position, collider.transform.position);
                 if (distance < nearestDistance)
                 {
