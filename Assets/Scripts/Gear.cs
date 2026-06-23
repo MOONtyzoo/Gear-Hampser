@@ -12,6 +12,7 @@ public class Gear : MonoBehaviour, IInteractable
     [SerializeField] public Transform playerRideParent;
     [SerializeField] private Animator animator;
     [SerializeField] private Hitbox playerHitbox;
+    [SerializeField] private Raycaster groundRaycaster;
 
     [Header("Animation")]
     [SerializeField] private SpriteRenderer gearSprite;
@@ -23,6 +24,7 @@ public class Gear : MonoBehaviour, IInteractable
     [SerializeField, Range(1.0f, 3.0f)] private float rotationSpeedAdjustment = 1.0f;
 
     private Rigidbody2D rbody;
+    private float groundSlope;
     
     private void Awake()
     {
@@ -37,12 +39,14 @@ public class Gear : MonoBehaviour, IInteractable
     {
         rbody.gravityScale = playerStats.gearGravityScale;
         rbody.angularDamping = playerStats.gearDamping;
+        groundSlope = groundRaycaster.GetSlopeAngle();
         CalculateGearSprites();
     }
 
     public void Move(Vector2 moveInput)
     {
         float finalTorque = -moveInput.x * playerStats.gearTorque;
+        if (groundSlope > playerStats.gearMaxSlopeAngle) finalTorque *= playerStats.gearMaxSlopeWeakening;
         rbody.AddTorque(finalTorque);
         rbody.AddForce(moveInput * 0.1f);
     }

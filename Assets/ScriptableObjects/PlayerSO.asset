@@ -18,9 +18,11 @@ MonoBehaviour:
   jumpHeight: 4.03
   jumpCutoff: 0.443
   downGravMult: 1.7
-  gearGravityScale: 1
+  gearGravityScale: 4
   gearTorque: 33
   gearDamping: 10
   gearPhysicsMat: {fileID: 6200000, guid: b9f163a40bcb46c4d9c769a952b03b0b, type: 2}
+  gearMaxSlopeAngle: 30
+  gearMaxSlopeWeakening: 0.2
   jumpBuffer: 0.17
   coyoteTime: 0.14
