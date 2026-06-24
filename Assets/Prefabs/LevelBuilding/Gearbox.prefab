@@ -276,7 +276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01a3f5b900c872a4fa73b7c808b2c47a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gearbox
-  gearAttachPoint: {fileID: 6726273830832674536}
+  gearSlot: {fileID: 6642257935270399820}
   bodySprite: {fileID: 2187741598402742230}
   outlineSprite: {fileID: 8148172528607044353}
 --- !u!61 &762093123473420528

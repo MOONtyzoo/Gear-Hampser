@@ -13,7 +13,15 @@ public class Gearbox : MonoBehaviour, IInteractable
     public void Interact(Player player)
     {
         Gear gear = player.riddenGear;
-        gear?.SlotGear(gearSlot);
+        if (!gear) return;
+        if (!gear.IsSlotted())
+        {
+            gear.SlotGear(gearSlot);
+        }
+        else
+        {
+            gear.UnslotGear();
+        }
     }
 
     public void Select()
@@ -25,6 +33,16 @@ public class Gearbox : MonoBehaviour, IInteractable
     {
         outlineSprite.enabled = false;
     }
-    
-    public bool CanInteract(Player player) => player.GetState() == Player.StateKey.Gear;
+
+    public bool CanInteract(Player player)
+    {
+        if (gearSlot.HasGear())
+        {
+            if (player.GetState() == Player.StateKey.Gear && player.riddenGear == gearSlot.GetGear()) return true;
+            return false;
+        }
+
+        return player.GetState() == Player.StateKey.Gear;
+    }
+        
 }

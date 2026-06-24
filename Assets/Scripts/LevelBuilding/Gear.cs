@@ -40,7 +40,13 @@ public class Gear : MonoBehaviour, IInteractable
 
     private void Update()
     {
-        rbody.gravityScale = playerStats.gearGravityScale;
+        rbody.gravityScale = isSlotted ? 0.0f : playerStats.gearGravityScale;
+        if (isSlotted)
+        {
+            rbody.position = gearSlot.transform.position;
+            rbody.linearVelocity = Vector2.zero;
+        }
+        
         rbody.angularDamping = playerStats.gearDamping;
         groundSlope = groundRaycaster.GetSlopeAngle();
         CalculateGearSprites();
@@ -77,13 +83,17 @@ public class Gear : MonoBehaviour, IInteractable
     {
         isSlotted = true;
         this.gearSlot = gearSlot;
+        gearSlot.OnGearSlotted(this);
     }
 
     public void UnslotGear()
     {
         isSlotted = false;
+        gearSlot.OnGearUnslotted(this);
         gearSlot = null;
     }
+    
+    public bool IsSlotted() => isSlotted;
 
     public void EnablePlayerHitbox(Player player)
     {
