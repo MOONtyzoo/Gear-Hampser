@@ -26,7 +26,7 @@ public class Gear : MonoBehaviour, IInteractable
     private Rigidbody2D rbody;
     private float groundSlope;
     
-    private bool isSlotted;
+    private bool isAttachedToSlot;
     private GearSlot gearSlot;
     
     private void Awake()
@@ -40,8 +40,8 @@ public class Gear : MonoBehaviour, IInteractable
 
     private void Update()
     {
-        rbody.gravityScale = isSlotted ? 0.0f : playerStats.gearGravityScale;
-        if (isSlotted)
+        rbody.gravityScale = isAttachedToSlot ? 0.0f : playerStats.gearGravityScale;
+        if (isAttachedToSlot)
         {
             rbody.position = gearSlot.transform.position;
             rbody.linearVelocity = Vector2.zero;
@@ -81,21 +81,21 @@ public class Gear : MonoBehaviour, IInteractable
     
     public bool CanInteract(Player player) => player.GetState() == Player.StateKey.Hamster;
 
-    public void SlotGear(GearSlot gearSlot)
+    public void AttachGear(GearSlot gearSlot)
     {
-        isSlotted = true;
+        isAttachedToSlot = true;
         this.gearSlot = gearSlot;
-        gearSlot.OnGearSlotted(this);
+        gearSlot.OnGearAttached(this);
     }
 
-    public void UnslotGear()
+    public void DetachGear()
     {
-        isSlotted = false;
-        gearSlot.OnGearUnslotted(this);
+        isAttachedToSlot = false;
+        gearSlot.OnGearDetached(this);
         gearSlot = null;
     }
     
-    public bool IsSlotted() => isSlotted;
+    public bool IsAttachedToSlot() => isAttachedToSlot;
 
     public void EnablePlayerHitbox(Player player)
     {

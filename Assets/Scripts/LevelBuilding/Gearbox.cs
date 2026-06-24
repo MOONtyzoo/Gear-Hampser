@@ -9,11 +9,10 @@ public class Gearbox : MonoBehaviour, IInteractable
     [Header("References")]
     [SerializeField] private GearSlot gearSlot;
     [SerializeField] private TextMeshPro selectedText;
-    [SerializeField, TextArea(1, 5)] private string slotText;
-    [SerializeField, TextArea(1, 5)] private string unslotText;
+    [SerializeField, TextArea(1, 5)] private string attachText;
+    [SerializeField, TextArea(1, 5)] private string detachText;
     
     [Header("Animation")]
-    [SerializeField] private SpriteRenderer bodySprite;
     [SerializeField] private SpriteRenderer outlineSprite;
     [SerializeField, Range(-50.0f, 50.0f)] private float motorTorque = 10.0f;
 
@@ -21,13 +20,13 @@ public class Gearbox : MonoBehaviour, IInteractable
     {
         Gear gear = player.riddenGear;
         if (!gear) return;
-        if (!gear.IsSlotted())
+        if (!gear.IsAttachedToSlot())
         {
-            gear.SlotGear(gearSlot);
+            gear.AttachGear(gearSlot);
         }
         else
         {
-            gear.UnslotGear();
+            gear.DetachGear();
         }
     }
 
@@ -56,7 +55,7 @@ public class Gearbox : MonoBehaviour, IInteractable
 
     private void Update()
     {
-        selectedText.text = gearSlot.HasGear() ? unslotText : slotText;
+        selectedText.text = gearSlot.HasGear() ? detachText : attachText;
     }
 
     private void FixedUpdate()

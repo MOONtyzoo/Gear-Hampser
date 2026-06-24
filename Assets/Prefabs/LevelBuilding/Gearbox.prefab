@@ -462,11 +462,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gearbox
   gearSlot: {fileID: 6642257935270399820}
   selectedText: {fileID: 4118905376294273887}
-  slotText: '[Shift] to Attach'
-  unslotText: '[Shift] to Detach
+  attachText: '[Shift] to Attach'
+  detachText: '[Shift] to Detach
 
     [Space] to Jump'
-  bodySprite: {fileID: 2187741598402742230}
   outlineSprite: {fileID: 8148172528607044353}
   motorTorque: 20
 --- !u!61 &762093123473420528
