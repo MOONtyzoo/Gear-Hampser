@@ -33,7 +33,7 @@ ScriptedImporter:
     sRGBTexture: 1
     spriteMode: 2
     spriteExtrude: 1
-    spriteMeshType: 1
+    spriteMeshType: 0
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
     spritePixelsToUnits: 16
@@ -102,7 +102,7 @@ ScriptedImporter:
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
   importFileNodeState: 1
-  platformSettingsDirtyTick: 639177650385298906
+  platformSettingsDirtyTick: 639178412932571666
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -129,14 +129,14 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Body
     originalName: 
-    pivot: {x: 0.516129, y: 0}
+    pivot: {x: 0.5, y: 0}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
-      y: 4
+      y: 42
       width: 31
       height: 28
     spriteID: aa782de0a85648740a7d50327602e19a
@@ -147,19 +147,19 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 4}
+    uvTransform: {x: 4, y: 42}
   - name: Outline
     originalName: 
-    pivot: {x: 0.5, y: -1.0714287}
+    pivot: {x: 0.5, y: 0.033333335}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
-      x: 43
+      x: 4
       y: 4
-      width: 14
-      height: 14
+      width: 33
+      height: 30
     spriteID: 7518391bac0ad814ea928aad7d05376c
     spriteBone: []
     spriteOutline: []
@@ -168,7 +168,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 43, y: 4}
+    uvTransform: {x: 4, y: 4}
   spriteSheetImportData:
   - name: Elevator_0
     originalName: 
@@ -524,8 +524,8 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 0
-        y: 0
+        x: 1
+        y: 1
         width: 31
         height: 28
       spriteId: aa782de0a85648740a7d50327602e19a
@@ -549,10 +549,10 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 9
-        y: 15
-        width: 14
-        height: 14
+        x: 0
+        y: 0
+        width: 33
+        height: 30
       spriteId: 7518391bac0ad814ea928aad7d05376c
     linkedCells: []
     tileCells: []
@@ -599,5 +599,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 32, y: 32}
-  previousTextureSize: {x: 64, y: 64}
+  canvasSize: {x: 33, y: 33}
+  previousTextureSize: {x: 64, y: 128}

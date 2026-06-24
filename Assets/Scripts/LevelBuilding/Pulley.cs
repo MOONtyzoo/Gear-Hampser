@@ -30,11 +30,13 @@ public class Pulley : MonoBehaviour, IInteractable
     public void Select()
     {
         outlineSprite.enabled = true;
+        selectText.gameObject.SetActive(true);
     }
 
     public void Deselect()
     {
         outlineSprite.enabled = false;
+        selectText.gameObject.SetActive(false);
     }
 
     public bool CanInteract(Player player)
@@ -46,5 +48,10 @@ public class Pulley : MonoBehaviour, IInteractable
         }
 
         return player.GetState() == Player.StateKey.Gear;
+    }
+
+    private void Update()
+    {
+        selectText.text = gearSlot.HasGear() ? detachText : attachText;
     }
 }
