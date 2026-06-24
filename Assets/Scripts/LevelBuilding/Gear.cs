@@ -91,7 +91,7 @@ public class Gear : MonoBehaviour, IInteractable
     public void DetachGear()
     {
         isAttachedToSlot = false;
-        gearSlot.OnGearDetached(this);
+        gearSlot.OnGearDetached();
         gearSlot = null;
     }
     
