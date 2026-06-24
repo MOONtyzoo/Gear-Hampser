@@ -113,7 +113,7 @@ public class LevelManager : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        Gizmos.color = Color.lightSalmon;
+        Gizmos.color = Color.darkOrange;
         foreach (Vector2 roomPosition in roomPositions)
         {
             Vector3 center = RoomToWorldPosition(roomPosition);

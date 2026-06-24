@@ -10,8 +10,46 @@ public class Pulley : MonoBehaviour, IInteractable
     [SerializeField, TextArea(1, 5)] private string attachText;
     [SerializeField, TextArea(1, 5)] private string detachText;
 
+    [Header("Settings")]
+    [SerializeField] private Transform startPoint;
+    [SerializeField] private Transform endPoint;
+
     [Header("Animation")]
     [SerializeField] private SpriteRenderer outlineSprite;
+
+    public void Setup()
+    {
+        bool success = true;
+
+        if (!startPoint)
+        {
+            Debug.LogError("Pulley start point is null!", this);
+            success = false;
+        }
+
+        if (!endPoint)
+        {
+            Debug.LogError("Pulley end point is null!", this);
+            success = false;
+        }
+
+        if (success)
+        {
+            Debug.Log("Pulley setup successful!", this);
+            transform.position = startPoint.position;
+        }
+    }
+
+    private void Awake()
+    {
+        Setup();
+    }
+    
+    private void Update()
+    {
+        selectText.text = gearSlot.HasGear() ? detachText : attachText;
+        transform.position = Vector3.Lerp(startPoint.position, endPoint.position, gearSlot.GetMechanismProgress());
+    }
 
     public void Interact(Player player)
     {
@@ -50,8 +88,14 @@ public class Pulley : MonoBehaviour, IInteractable
         return player.GetState() == Player.StateKey.Gear;
     }
 
-    private void Update()
+    private void OnDrawGizmos()
     {
-        selectText.text = gearSlot.HasGear() ? detachText : attachText;
+        if (startPoint) Gizmos.DrawWireSphere(startPoint.position, 0.2f);
+        if (endPoint) Gizmos.DrawWireSphere(endPoint.position, 0.2f);
+        if (startPoint && endPoint)
+        {
+            Gizmos.color = Color.burlywood;
+            Gizmos.DrawLine(startPoint.position, endPoint.position);
+        }
     }
 }

@@ -55,6 +55,8 @@ MonoBehaviour:
   detachText: '[Shift] to Detach
 
     [Space] to Jump'
+  startPoint: {fileID: 0}
+  endPoint: {fileID: 0}
   outlineSprite: {fileID: 6361407020514316155}
 --- !u!50 &2730470801386098407
 Rigidbody2D:

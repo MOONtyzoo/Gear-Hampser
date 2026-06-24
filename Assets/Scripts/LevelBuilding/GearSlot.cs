@@ -60,4 +60,6 @@ public class GearSlot : MonoBehaviour
         float rotationDiff = progressDiff * cyclesToFullyMoveMechanism * 360.0f;
         return gearStartRotation - rotationDiff;
     }
+    
+    public float GetMechanismProgress() => mechanismProgress;
 }
