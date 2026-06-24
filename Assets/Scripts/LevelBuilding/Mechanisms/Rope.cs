@@ -35,6 +35,12 @@ public class Rope : MonoBehaviour, IMechanism
         SetRopeOffsets(previewOffset);
     }
 
+    private void OnAwake()
+    {
+        rope1Material = rope1.material;
+        rope2Material = rope2.material;
+    }
+
     public bool ValidateMechanism()
     {
         return true;
@@ -54,7 +60,7 @@ public class Rope : MonoBehaviour, IMechanism
         rope1Offset *= offsetMultiplier;
         rope2Offset *= offsetMultiplier;
         
-        rope1Material.SetFloat("_Offset", rope1Offset);
-        rope2Material.SetFloat("_Offset", rope2Offset);
+        rope1Material?.SetFloat("_Offset", rope1Offset);
+        rope2Material?.SetFloat("_Offset", rope2Offset);
     }
 }
