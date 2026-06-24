@@ -40274,6 +40274,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6517127834099402059, guid: e2ddc277226ecef4d9aff0d0b5423b3e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9161778561894794982, guid: e2ddc277226ecef4d9aff0d0b5423b3e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.26
@@ -40516,14 +40520,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Gearbox
       objectReference: {fileID: 0}
-    - target: {fileID: 6689071483277487949, guid: 2540a83238eaf8848bb23da8b2d99f57, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4340314077015526072, guid: 2540a83238eaf8848bb23da8b2d99f57, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 2540a83238eaf8848bb23da8b2d99f57, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
