@@ -560,6 +560,7 @@ MonoBehaviour:
   outlineSprite: {fileID: 5465110916723286249}
   hampsterFrontSprite: {fileID: 3215105070751306315}
   hampsterBackSprite: {fileID: 7240858905230656162}
+  trail: {fileID: 1827302642162080614}
   gearSprites:
   - {fileID: 9192838734715622663, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
   - {fileID: -7327889964449437687, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
@@ -579,6 +580,7 @@ MonoBehaviour:
   - {fileID: -3800970705300872454, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
   - {fileID: 4981135576813274389, guid: 0a3acdbf5e3dc49448adced2aa72ef85, type: 3}
   rotationSpeedAdjustment: 1.7
+  isPlayerRiding: 0
 --- !u!50 &5257450423522603194
 Rigidbody2D:
   serializedVersion: 5

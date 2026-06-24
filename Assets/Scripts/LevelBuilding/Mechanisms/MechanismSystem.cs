@@ -8,22 +8,20 @@ public class MechanismSystem : MonoBehaviour
     [SerializeField] private float gearCyclesToMove = 5.0f;
 
     private float mechanismProgress;
-    
-    private List<GameObject> connectedMechanisms = new();
+
+    [SerializeField] private List<GameObject> connectedMechanisms;
     
     public void Setup()
     {
-        connectedMechanisms.Clear();
-        foreach (Transform child in transform)
+        foreach (GameObject mechanismObject in connectedMechanisms)
         {
             
-            IMechanism mechanism = child.GetComponent<IMechanism>();
+            IMechanism mechanism = mechanismObject.GetComponent<IMechanism>();
             if (mechanism == null)
             {
-                Debug.LogError($"{child.name} does not have have the mechanism interface!", child.gameObject);
+                Debug.LogError($"{mechanismObject.name} does not have have the mechanism interface!", mechanismObject);
                 return;
             }
-            connectedMechanisms.Add(child.gameObject);
         }
         
         if (!ValidateSystem()) return;
@@ -57,13 +55,15 @@ public class MechanismSystem : MonoBehaviour
         UpdateMechanismProgress(initialMechanismProgress);
     }
 
-    private void UpdateMechanismProgress(float progress)
+    public void UpdateMechanismProgress(float progress)
     {
         mechanismProgress = progress;
         foreach (GameObject mechanismObject in connectedMechanisms)
         {
             IMechanism mechanism = mechanismObject.GetComponent<IMechanism>();
-            mechanism.OnMechanismProgressUpdated(mechanismProgress);
+            mechanism.OnMechanismProgressUpdated(this, mechanismProgress);
         }
     }
+    
+    public float GetGearCyclesToMove() => gearCyclesToMove;
 }

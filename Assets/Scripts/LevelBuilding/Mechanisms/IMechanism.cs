@@ -3,5 +3,5 @@ using UnityEngine;
 public interface IMechanism
 {
     public bool ValidateMechanism();
-    public void OnMechanismProgressUpdated(float progress);
+    public void OnMechanismProgressUpdated(MechanismSystem system, float progress);
 }

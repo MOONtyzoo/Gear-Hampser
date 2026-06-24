@@ -1,11 +1,10 @@
 using UnityEngine;
 
-public class GearSlot : MonoBehaviour
+public class GearSlot : MonoBehaviour, IMechanism
 {
-    [SerializeField] private float cyclesToFullyMoveMechanism = 5.0f;
-    
     private Gear gear;
     private Rigidbody2D gearRbody;
+    private MechanismSystem mechanismSystem;
 
     private float gearStartRotation;
     private float mechanismStartProgress;
@@ -21,7 +20,7 @@ public class GearSlot : MonoBehaviour
 
     public void OnGearDetached()
     {
-        this.gear = null;
+        gear = null;
         gearRbody = null;
     }
 
@@ -30,11 +29,11 @@ public class GearSlot : MonoBehaviour
 
     private void Update()
     {
-        if (HasGear())
+        if (HasGear() && gear.isPlayerRiding && mechanismSystem)
         {
-            mechanismProgress = mechanismStartProgress + GetNumCyclesCompleted() / cyclesToFullyMoveMechanism;
+            mechanismProgress = mechanismStartProgress + GetNumCyclesCompleted() / mechanismSystem.GetGearCyclesToMove();
             LockMechanismProgress();
-            Debug.Log(mechanismProgress);
+            mechanismSystem?.UpdateMechanismProgress(mechanismProgress);
         }
     }
 
@@ -57,10 +56,22 @@ public class GearSlot : MonoBehaviour
     private float ProgressToGearRotation(float progress)
     {
         float progressDiff = progress - mechanismStartProgress;
-        float rotationDiff = progressDiff * cyclesToFullyMoveMechanism * 360.0f;
+        float rotationDiff = progressDiff * mechanismSystem.GetGearCyclesToMove() * 360.0f;
         return gearStartRotation - rotationDiff;
     }
-    
-    public float GetMechanismProgress() => mechanismProgress;
-    public void SetMechanismProgress(float progress) => mechanismProgress = progress;
+
+    public bool ValidateMechanism()
+    {
+        return true;
+    }
+
+    public void OnMechanismProgressUpdated(MechanismSystem system, float progress)
+    {
+        mechanismSystem = system;
+        mechanismProgress = progress;
+        if (HasGear() && !gear.isPlayerRiding)
+        {
+            gearRbody.rotation = ProgressToGearRotation(mechanismProgress);
+        }
+    }
 }

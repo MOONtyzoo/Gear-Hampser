@@ -21,8 +21,7 @@ public partial class Player
             runnerObject.transform.localPosition = Vector3.zero;
 
             runnerObject.visual.SetActive(false);
-            gear.ShowGearHampsterSprite();
-            gear.EnablePlayerHitbox(runnerObject);
+            gear.OnPlayerRideStart(runnerObject);
         }
 
         public override void Update()
@@ -58,8 +57,7 @@ public partial class Player
             runnerObject.rbody.linearVelocity = gear.GetComponent<Rigidbody2D>().linearVelocity;
             
             runnerObject.visual.SetActive(true);
-            gear.HideGearHampsterSprite();
-            gear.DisablePlayerHitbox(runnerObject);
+            gear.OnPlayerRideEnd(runnerObject);
         }
     }
 }

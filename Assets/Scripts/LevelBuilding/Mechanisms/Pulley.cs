@@ -53,7 +53,7 @@ public class Pulley : MonoBehaviour, IMechanism
         return true;
     }
     
-    public void OnMechanismProgressUpdated(float progress)
+    public void OnMechanismProgressUpdated(MechanismSystem system, float progress)
     {
         transform.position = GetPositionForProgress(progress);
     }

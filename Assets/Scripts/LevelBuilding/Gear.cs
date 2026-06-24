@@ -19,6 +19,7 @@ public class Gear : MonoBehaviour, IInteractable
     [SerializeField] private SpriteRenderer outlineSprite;
     [SerializeField] private SpriteRenderer hampsterFrontSprite;
     [SerializeField] private SpriteRenderer hampsterBackSprite;
+    [SerializeField] private TrailRenderer trail;
     [SerializeField] private List<Sprite> gearSprites;
     [SerializeField] private List<Sprite> outlineSprites;
     [SerializeField, Range(1.0f, 3.0f)] private float rotationSpeedAdjustment = 1.0f;
@@ -27,6 +28,7 @@ public class Gear : MonoBehaviour, IInteractable
     private float groundSlope;
     
     private bool isAttachedToSlot;
+    public bool isPlayerRiding;
     private GearSlot gearSlot;
     
     private void Awake()
@@ -34,22 +36,34 @@ public class Gear : MonoBehaviour, IInteractable
         rbody = GetComponent<Rigidbody2D>();
         rbody.sharedMaterial = playerStats.gearPhysicsMat;
         
-        DisablePlayerHitbox(null);
         Deselect();
+        OnPlayerRideEnd(null);
     }
 
     private void Update()
     {
+        groundSlope = groundRaycaster.GetSlopeAngle();
+        trail.enabled = isPlayerRiding;
+        CalculateGearSprites();
+    }
+
+    private void FixedUpdate()
+    {
         rbody.gravityScale = isAttachedToSlot ? 0.0f : playerStats.gearGravityScale;
+        rbody.angularDamping = playerStats.gearDamping;
         if (isAttachedToSlot)
         {
             rbody.position = gearSlot.transform.position;
             rbody.linearVelocity = Vector2.zero;
         }
-        
-        rbody.angularDamping = playerStats.gearDamping;
-        groundSlope = groundRaycaster.GetSlopeAngle();
-        CalculateGearSprites();
+    }
+
+    private void LateUpdate()
+    {
+        if (isAttachedToSlot)
+        {
+            transform.position = gearSlot.transform.position;
+        }
     }
 
     public void Move(Vector2 moveInput)
@@ -97,26 +111,20 @@ public class Gear : MonoBehaviour, IInteractable
     
     public bool IsAttachedToSlot() => isAttachedToSlot;
 
-    public void EnablePlayerHitbox(Player player)
+    public void OnPlayerRideStart(Player player)
     {
+        isPlayerRiding = true;
         playerHitbox.gameObject.SetActive(true);
         playerHitbox.OnHit += player.Die;
-    }
-
-    public void DisablePlayerHitbox(Player player)
-    {
-        playerHitbox.gameObject.SetActive(false);
-        if (player != null) playerHitbox.OnHit -= player.Die;
-    }
-
-    public void ShowGearHampsterSprite()
-    {
         hampsterFrontSprite.enabled = true;
         hampsterBackSprite.enabled = true;
     }
 
-    public void HideGearHampsterSprite()
+    public void OnPlayerRideEnd(Player player)
     {
+        isPlayerRiding = false;
+        playerHitbox.gameObject.SetActive(false);
+        if (player) playerHitbox.OnHit -= player.Die;
         hampsterFrontSprite.enabled = false;
         hampsterBackSprite.enabled = false;
     }
