@@ -2,7 +2,7 @@ using Interactables;
 using TMPro;
 using UnityEngine;
 
-public class Pulley : MonoBehaviour, IInteractable
+public class Pulley : MonoBehaviour, IInteractable, IMechanism
 {
     [Header("References")]
     [SerializeField] private GearSlot gearSlot;
@@ -13,7 +13,6 @@ public class Pulley : MonoBehaviour, IInteractable
     [Header("Settings")]
     [SerializeField] private Transform startPoint;
     [SerializeField] private Transform endPoint;
-    [SerializeField, Range(0.0f, 1.0f)] private float startProgress;
 
     [Header("Animation")]
     [SerializeField] private SpriteRenderer outlineSprite;
@@ -25,30 +24,30 @@ public class Pulley : MonoBehaviour, IInteractable
         Vertical
     }
 
-    public void Setup()
+    public bool ValidateMechanism()
     {
         if (!startPoint)
         {
             Debug.LogError("Pulley start point is null!", this);
-            return;
+            return false;
         }
 
         if (!endPoint)
         {
             Debug.LogError("Pulley end point is null!", this);
-            return;
+            return false;
         }
         
         if (startPoint == endPoint)
         {
             Debug.LogError("Pulley start and end points can not be the same!", this);
-            return;
+            return false;
         }
         
         if (Vector3.Distance(startPoint.position, endPoint.position) < 3.0f)
         {
             Debug.LogError("Pulley start and end points must be at least 3 tiles apart!", this);
-            return;
+            return false;
         } 
         
         bool isHorizontal = Mathf.Approximately(startPoint.position.y, endPoint.position.y);
@@ -56,24 +55,16 @@ public class Pulley : MonoBehaviour, IInteractable
         if (isHorizontal && isVertical)
         {
             Debug.LogError("Pulley start and end points must be aligned horizontally or vertically!", this);
-            return;
+            return false;
         }
         type = isHorizontal ? Types.Horizontal : Types.Vertical;
         
-        Debug.Log("Pulley setup successful!", this);
-        gearSlot.SetMechanismProgress(GetGridSnappedProgress(startProgress));
-        transform.position = GetPositionForProgress(gearSlot.GetMechanismProgress());
-    }
-
-    private void Awake()
-    {
-        Setup();
+        return true;
     }
     
-    private void Update()
+    public void OnMechanismProgressUpdated(float progress)
     {
-        selectText.text = gearSlot.HasGear() ? detachText : attachText;
-        transform.position = GetPositionForProgress(gearSlot.GetMechanismProgress());
+        transform.position = GetPositionForProgress(progress);
     }
 
     public void Interact(Player player)
@@ -112,6 +103,11 @@ public class Pulley : MonoBehaviour, IInteractable
 
         return player.GetState() == Player.StateKey.Gear;
     }
+    
+    private void Update()
+    {
+        selectText.text = gearSlot.HasGear() ? detachText : attachText;
+    }
 
     private Vector2 GetPositionForProgress(float progress) => Vector2.Lerp(startPoint.position, endPoint.position, progress);
     private float GetProgressForPosition(Vector2 position)
@@ -135,9 +131,6 @@ public class Pulley : MonoBehaviour, IInteractable
         {
             Gizmos.color = Color.burlywood;
             Gizmos.DrawLine(startPoint.position, endPoint.position);
-
-            Vector2 spawnPosition = GetPositionForProgress(GetGridSnappedProgress(startProgress));
-            Gizmos.DrawCube(spawnPosition + Vector2.down * 0.1f, new Vector3(2.0f, 0.2f, 0.2f));
         }
     }
 }
