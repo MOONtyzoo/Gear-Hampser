@@ -26,6 +26,9 @@ public class Gear : MonoBehaviour, IInteractable
     private Rigidbody2D rbody;
     private float groundSlope;
     
+    private bool isSlotted;
+    private GearSlot gearSlot;
+    
     private void Awake()
     {
         rbody = GetComponent<Rigidbody2D>();
@@ -68,7 +71,19 @@ public class Gear : MonoBehaviour, IInteractable
         outlineSprite.enabled = false;
     }
     
-    public bool CanInteract() => true;
+    public bool CanInteract(Player player) => player.GetState() == Player.StateKey.Hamster;
+
+    public void SlotGear(GearSlot gearSlot)
+    {
+        isSlotted = true;
+        this.gearSlot = gearSlot;
+    }
+
+    public void UnslotGear()
+    {
+        isSlotted = false;
+        gearSlot = null;
+    }
 
     public void EnablePlayerHitbox(Player player)
     {

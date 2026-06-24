@@ -32,9 +32,6 @@ public partial class Player
             rbody = runnerObject.rbody;
             groundBoxcaster = runnerObject.groundBoxcaster;
             
-            runnerObject.interactor.ResetExcludedTags();
-            runnerObject.interactor.ExcludeTag("Gearbox");
-            
             runnerObject.animator.Play("Idle");
 
             if (jumpOnEnter)

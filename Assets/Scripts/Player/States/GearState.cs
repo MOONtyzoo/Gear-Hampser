@@ -19,9 +19,6 @@ public partial class Player
             runnerObject.rbody.angularVelocity = 0.0f;
             runnerObject.transform.SetParent(gear.playerRideParent);
             runnerObject.transform.localPosition = Vector3.zero;
-            
-            runnerObject.interactor.ResetExcludedTags();
-            runnerObject.interactor.ExcludeTag("Gear");
 
             runnerObject.visual.SetActive(false);
             gear.ShowGearHampsterSprite();

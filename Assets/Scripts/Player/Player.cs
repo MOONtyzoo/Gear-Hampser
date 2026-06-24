@@ -36,7 +36,7 @@ public partial class Player : MonoBehaviour
     private InputAction interactAction;
     
     private Rigidbody2D rbody;
-    private Gear riddenGear;
+    public Gear riddenGear;
 
     private float animInputBlendX;
     
@@ -141,4 +141,6 @@ public partial class Player : MonoBehaviour
         animator.SetBool("IsMoving", moveInput.x != 0);
         animator.SetFloat("InputBlendX", animInputBlendX);
     }
+    
+    public StateKey GetState() => stateMachine.GetCurrentState();
 }

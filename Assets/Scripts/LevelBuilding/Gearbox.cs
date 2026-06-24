@@ -4,17 +4,16 @@ using UnityEngine;
 public class Gearbox : MonoBehaviour, IInteractable
 {
     [Header("References")]
-    [SerializeField] private Transform gearAttachPoint;
+    [SerializeField] private GearSlot gearSlot;
     
     [Header("Animation")]
     [SerializeField] private SpriteRenderer bodySprite;
     [SerializeField] private SpriteRenderer outlineSprite;
 
-    private bool hasGear = false;
-
     public void Interact(Player player)
     {
-        Debug.Log("AAA");
+        Gear gear = player.riddenGear;
+        gear?.SlotGear(gearSlot);
     }
 
     public void Select()
@@ -27,5 +26,5 @@ public class Gearbox : MonoBehaviour, IInteractable
         outlineSprite.enabled = false;
     }
     
-    public bool CanInteract() => !hasGear;
+    public bool CanInteract(Player player) => player.GetState() == Player.StateKey.Gear;
 }
