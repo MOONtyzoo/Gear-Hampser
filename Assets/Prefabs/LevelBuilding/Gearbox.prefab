@@ -279,6 +279,7 @@ MonoBehaviour:
   gearSlot: {fileID: 6642257935270399820}
   bodySprite: {fileID: 2187741598402742230}
   outlineSprite: {fileID: 8148172528607044353}
+  motorTorque: 20
 --- !u!61 &762093123473420528
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -9,6 +9,7 @@ public class Gearbox : MonoBehaviour, IInteractable
     [Header("Animation")]
     [SerializeField] private SpriteRenderer bodySprite;
     [SerializeField] private SpriteRenderer outlineSprite;
+    [SerializeField, Range(-50.0f, 50.0f)] private float motorTorque = 10.0f;
 
     public void Interact(Player player)
     {
@@ -44,5 +45,9 @@ public class Gearbox : MonoBehaviour, IInteractable
 
         return player.GetState() == Player.StateKey.Gear;
     }
-        
+
+    public void FixedUpdate()
+    {
+        if (gearSlot.HasGear()) gearSlot.GetGear().AddTorque(motorTorque);
+    }
 }

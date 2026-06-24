@@ -1,11 +1,12 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public class Level : MonoBehaviour
+public class LevelManager : MonoBehaviour
 {
-    public static Level Instance;
+    public static LevelManager Instance;
     
     [Header("Room Data")]
     [SerializeField] private Vector2 roomAspectRatio;
@@ -16,6 +17,8 @@ public class Level : MonoBehaviour
     private Player player;
     private Rigidbody2D playerRbody;
     private CameraController cameraController;
+    private Gearbox[] gearboxes;
+    
     private InputAction restartAction;
     
     private Vector2 currentRoomPosition;
@@ -41,11 +44,45 @@ public class Level : MonoBehaviour
         restartAction = InputSystem.actions.FindAction("Player/Restart");
         
         player = GameObject.FindGameObjectWithTag("Player")?.GetComponent<Player>();
-        if (player == null) Debug.LogError("This level needs a player!", this);
+        cameraController = GameObject.FindGameObjectWithTag("MainCamera")?.GetComponent<CameraController>();
+        gearboxes = GameObject.FindGameObjectsWithTag("Gearbox").Select(x => x.GetComponent<Gearbox>()).ToArray();
+        ValidateLevel();
+    }
+
+    public void ValidateLevel()
+    {
+        bool isValid = true;
+        
+        player = GameObject.FindGameObjectWithTag("Player")?.GetComponent<Player>();
+        if (!player)
+        {
+            Debug.LogError("This level needs a player!", this);
+            isValid = false;
+        }
         else playerRbody = player.GetComponent<Rigidbody2D>();
         
         cameraController = GameObject.FindGameObjectWithTag("MainCamera")?.GetComponent<CameraController>();
-        if (cameraController == null) Debug.LogError("This level needs a cameraController!", this);
+        if (!cameraController)
+        {
+            Debug.LogError("This level needs a cameraController!", this);
+            isValid = false;
+        }
+        
+        gearboxes = GameObject.FindGameObjectsWithTag("Gearbox").Select(x => x.GetComponent<Gearbox>()).ToArray();
+        if (gearboxes.Length == 0)
+        {
+            Debug.LogError("This level has no gearboxes!", this);
+            isValid = false;
+        }
+        
+        Gear[] gears = GameObject.FindGameObjectsWithTag("Gear").Select(x => x.GetComponent<Gear>()).ToArray();
+        if (gears.Length < gearboxes.Length)
+        {
+            Debug.LogError($"This level has less gears ({gears.Length}) than gearboxes ({gearboxes.Length})", this);
+            isValid = false;
+        }
+        
+        if (isValid) Debug.Log("Level validated! It's all good!");
     }
 
     private void Start()

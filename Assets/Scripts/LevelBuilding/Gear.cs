@@ -59,6 +59,8 @@ public class Gear : MonoBehaviour, IInteractable
         rbody.AddTorque(finalTorque);
         rbody.AddForce(moveInput * 0.1f);
     }
+    
+    public void AddTorque(float torque) => rbody.AddTorque(torque);
 
     public void Interact(Player player)
     {
