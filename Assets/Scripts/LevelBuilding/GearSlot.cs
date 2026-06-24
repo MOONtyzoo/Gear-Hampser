@@ -62,4 +62,5 @@ public class GearSlot : MonoBehaviour
     }
     
     public float GetMechanismProgress() => mechanismProgress;
+    public void SetMechanismProgress(float progress) => mechanismProgress = progress;
 }
