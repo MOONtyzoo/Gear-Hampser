@@ -10,6 +10,11 @@ public class MechanismSystem : MonoBehaviour
     private float mechanismProgress;
 
     [SerializeField] private List<GameObject> connectedMechanisms;
+
+    private void Awake()
+    {
+        Setup();
+    }
     
     public void Setup()
     {

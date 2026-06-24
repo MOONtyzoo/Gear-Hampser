@@ -6,6 +6,8 @@ public class GearSlot : MonoBehaviour, IMechanism
     private Rigidbody2D gearRbody;
     private MechanismSystem mechanismSystem;
 
+    [SerializeField] private bool reverseGearRotation;
+
     private float gearStartRotation;
     private float mechanismStartProgress;
     private float mechanismProgress;
@@ -31,7 +33,9 @@ public class GearSlot : MonoBehaviour, IMechanism
     {
         if (HasGear() && gear.isPlayerRiding && mechanismSystem)
         {
-            mechanismProgress = mechanismStartProgress + GetNumCyclesCompleted() / mechanismSystem.GetGearCyclesToMove();
+            float offset = GetNumCyclesCompleted() / mechanismSystem.GetGearCyclesToMove();
+            if (reverseGearRotation) offset *= -1.0f;
+            mechanismProgress = mechanismStartProgress + offset;
             LockMechanismProgress();
             mechanismSystem?.UpdateMechanismProgress(mechanismProgress);
         }
@@ -57,6 +61,7 @@ public class GearSlot : MonoBehaviour, IMechanism
     {
         float progressDiff = progress - mechanismStartProgress;
         float rotationDiff = progressDiff * mechanismSystem.GetGearCyclesToMove() * 360.0f;
+        if (reverseGearRotation) rotationDiff *= -1.0f;
         return gearStartRotation - rotationDiff;
     }
 
