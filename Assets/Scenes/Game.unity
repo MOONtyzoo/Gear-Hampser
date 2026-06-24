@@ -40426,10 +40426,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1081162605955087313, guid: e45c51e8d51fe8a49886987d23f92bd9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e45c51e8d51fe8a49886987d23f92bd9, type: 3}
 --- !u!1001 &4264267877670820204
 PrefabInstance:
@@ -40477,6 +40474,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3693021034356782829, guid: 2540a83238eaf8848bb23da8b2d99f57, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5811999039195035015, guid: 2540a83238eaf8848bb23da8b2d99f57, type: 3}
+      propertyPath: motorTorque
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6689071483277487949, guid: 2540a83238eaf8848bb23da8b2d99f57, type: 3}
