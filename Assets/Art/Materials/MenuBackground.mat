@@ -81,8 +81,8 @@ Material:
     - _QueueOffset: 0
     - _Rotation: 32
     - _Scale: 3.9
-    - _ScrollAngle: 180
-    - _ScrollSpeed: 1
+    - _ScrollAngle: 156
+    - _ScrollSpeed: 1.45
     - _ZWrite: 0
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
