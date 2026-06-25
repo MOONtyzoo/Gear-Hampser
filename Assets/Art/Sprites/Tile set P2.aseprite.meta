@@ -2581,7 +2581,13 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 7, y: -5}
+      - {x: 5, y: -5}
+      - {x: -7, y: -5}
+      - {x: -7, y: -7}
+      - {x: 7, y: -7}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -2602,7 +2608,13 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 7, y: -5}
+      - {x: -1, y: -5}
+      - {x: -7, y: -5}
+      - {x: -7, y: -7}
+      - {x: 7, y: -7}
     indices: 
     edges: []
     tessellationDetail: 0
