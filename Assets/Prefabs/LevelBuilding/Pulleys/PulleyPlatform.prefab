@@ -654,4 +654,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32b2951cbb0794041b847159e05139b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GearSlot
-  cyclesToFullyMoveMechanism: 5
+  reverseGearRotation: 0
