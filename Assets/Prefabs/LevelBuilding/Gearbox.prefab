@@ -375,6 +375,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3223573558254811973}
   - component: {fileID: 5629278620065293755}
+  - component: {fileID: 7681374094978857715}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -413,6 +414,84 @@ SortingGroup:
   m_SortingOrder: -7
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &7681374094978857715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4930519736250476845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a82a086afdc494db67a8b50f091d1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMPositionShaker
+  ChannelMode: 0
+  Channel: 0
+  MMChannelDefinition: {fileID: 0}
+  ShakeDuration: 0.5
+  PlayOnAwake: 1
+  PermanentShake: 1
+  Interruptible: 1
+  AlwaysResetTargetValuesAfterShake: 0
+  OnlyUseShakerValues: 0
+  CooldownBetweenShakes: 0
+  Shaking: 1
+  ForwardDirection: 1
+  TimescaleMode: 0
+  Mode: 0
+  TargetTransform: {fileID: 3223573558254811973}
+  TargetRectTransform: {fileID: 0}
+  ShakeSpeed: 60
+  ShakeRange: 0.04
+  OscillationOffset: 0
+  ShakeMainDirection: {x: 0, y: 0, z: 0}
+  RandomizeDirection: 1
+  ShakeAltDirection: {x: 0, y: 0, z: 0}
+  RandomizeDirectionOnPlay: 0
+  RandomizeDirectionX: 1
+  RandomizeDirectionY: 1
+  RandomizeDirectionZ: 1
+  AddDirectionalNoise: 1
+  DirectionalNoiseStrengthMin: {x: 0.25, y: 0.25, z: 0}
+  DirectionalNoiseStrengthMax: {x: 0.25, y: 0.25, z: 0}
+  RandomnessSeed: {x: 0.23928018, y: 0.8624631, z: 0.15383361}
+  RandomizeSeedOnShake: 1
+  UseAttenuation: 1
+  AttenuationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.5
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  StartShakingButton: 0
 --- !u!1 &6689071483277487949
 GameObject:
   m_ObjectHideFlags: 0
@@ -467,6 +546,7 @@ MonoBehaviour:
 
     [Space] to Jump'
   outlineSprite: {fileID: 8148172528607044353}
+  shaker: {fileID: 7681374094978857715}
   motorTorque: 20
 --- !u!61 &762093123473420528
 BoxCollider2D:

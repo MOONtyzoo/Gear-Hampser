@@ -58,6 +58,7 @@ public partial class Player
             runnerObject.transform.SetParent(null);
             runnerObject.transform.rotation = Quaternion.identity;
             runnerObject.rbody.linearVelocity = gear.GetComponent<Rigidbody2D>().linearVelocity;
+            runnerObject.transform.localScale = Vector3.one;
             
             runnerObject.visual.SetActive(true);
             gear.OnPlayerRideEnd(runnerObject);

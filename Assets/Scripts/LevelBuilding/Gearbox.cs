@@ -1,5 +1,6 @@
 using System;
 using Interactables;
+using MoreMountains.Feedbacks;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -14,6 +15,7 @@ public class Gearbox : MonoBehaviour, IInteractable
     
     [Header("Animation")]
     [SerializeField] private SpriteRenderer outlineSprite;
+    [SerializeField] private MMPositionShaker shaker;
     [SerializeField, Range(-50.0f, 50.0f)] private float motorTorque = 10.0f;
 
     public void Interact(Player player)
@@ -56,6 +58,7 @@ public class Gearbox : MonoBehaviour, IInteractable
     private void Update()
     {
         selectedText.text = gearSlot.HasGear() ? detachText : attachText;
+        shaker.enabled = gearSlot.HasGear();
     }
 
     private void FixedUpdate()
