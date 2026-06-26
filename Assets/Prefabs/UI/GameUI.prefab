@@ -146,7 +146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseScreen
   canvasGroup: {fileID: 677596257763701053}
-  resumeButton: {fileID: 380728781239314711}
+  restartButton: {fileID: 380728781239314711}
   mainMenuButton: {fileID: 6203963539837231168}
   quitButton: {fileID: 3779697523049941069}
 --- !u!225 &677596257763701053
@@ -157,7 +157,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 444220171846548503}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -2644,11 +2644,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1298948322341127439, guid: f1a64ab0c6e80394fa710511f871d795, type: 3}
       propertyPath: m_text
-      value: Resume
+      value: Restart
       objectReference: {fileID: 0}
     - target: {fileID: 5281416509431728426, guid: f1a64ab0c6e80394fa710511f871d795, type: 3}
       propertyPath: m_Name
-      value: ResumeButton
+      value: RestartButton
       objectReference: {fileID: 0}
     - target: {fileID: 8917128219775443973, guid: f1a64ab0c6e80394fa710511f871d795, type: 3}
       propertyPath: m_Pivot.x

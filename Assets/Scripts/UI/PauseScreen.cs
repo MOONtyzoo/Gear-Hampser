@@ -11,7 +11,7 @@ public class PauseScreen : MonoBehaviour
     public static event Action OnUnpause;
     
     [SerializeField] private CanvasGroup canvasGroup;
-    [SerializeField] private Button resumeButton;
+    [SerializeField] private Button restartButton;
     [SerializeField] private Button mainMenuButton;
     [SerializeField] private Button quitButton;
     
@@ -26,7 +26,7 @@ public class PauseScreen : MonoBehaviour
         pauseAction = InputSystem.actions.FindAction("Player/Pause");
         cancelAction = InputSystem.actions.FindAction("Player/Cancel");
         
-        resumeButton.onClick.AddListener(ResumeButtonPressed);
+        restartButton.onClick.AddListener(RestartButtonPressed);
         mainMenuButton.onClick.AddListener(MainMenuButton);
         quitButton.onClick.AddListener(QuitButtonPressed);
         
@@ -40,9 +40,9 @@ public class PauseScreen : MonoBehaviour
         else if (isPaused && (pauseAction.triggered || cancelAction.triggered)) Unpause(); 
     }
 
-    private void ResumeButtonPressed()
+    private void RestartButtonPressed()
     {
-        Unpause();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name); 
     }
 
     private void MainMenuButton()
@@ -84,7 +84,7 @@ public class PauseScreen : MonoBehaviour
         canvasGroup.alpha = 1.0f;
         canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;
-        EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
+        EventSystem.current.SetSelectedGameObject(restartButton.gameObject);
     }
 
     private void HideScreen()
