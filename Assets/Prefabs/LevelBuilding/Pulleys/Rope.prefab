@@ -58,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: b31aa0ee6448afd4c9ece68b3691c488, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -149,7 +149,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: b31aa0ee6448afd4c9ece68b3691c488, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -230,10 +230,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Rope
   rope1: {fileID: 7115386991507465379}
   rope2: {fileID: 5265648573158986000}
+  ropeMat: {fileID: 2100000, guid: b31aa0ee6448afd4c9ece68b3691c488, type: 2}
   spriteWidthInPixels: 2
   length: 2
   ropeSeparationInPixels: 8
   offsetMultiplier: 4
   reverseBothDirections: 0
   alternateDirections: 0
-  previewOffset: 0
