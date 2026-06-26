@@ -62,4 +62,6 @@ public class Gearbox : MonoBehaviour, IInteractable
     {
         if (gearSlot.HasGear()) gearSlot.GetGear().AddTorque(motorTorque);
     }
+    
+    public bool IsActivated() => gearSlot.HasGear();
 }
