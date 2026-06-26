@@ -26,13 +26,20 @@ public class LevelButton : AnimatedButton
         levelText.text = levelSO.levelNumber.ToString();
     }
 
-    public override void OnPointerClick(PointerEventData eventData)
+    protected override void Awake()
     {
-        base.OnPointerClick(eventData);
+        base.Awake();
+        onClick.AddListener(OnClick);
+    }
+
+    public void OnClick()
+    {
         if (!isLocked)
         {
             string sceneName = levelSO.sceneName;
             SceneManager.LoadScene(sceneName);
         }
     }
+    
+    
 }
