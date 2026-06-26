@@ -9,6 +9,8 @@ using UnityEngine.SceneManagement;
 
 public partial class Player : MonoBehaviour
 {
+    public event Action OnDeath;
+    
     private StateMachine<StateKey, Player> stateMachine;
     private HamsterState hamsterState;
     public enum StateKey
@@ -106,6 +108,7 @@ public partial class Player : MonoBehaviour
         Instantiate(poofParticlesPrefab, transform.position, Quaternion.Euler(-90.0f, 0.0f, 0.0f));
         stateMachine.TransitionToState(StateKey.Hamster);
         Destroy(gameObject);
+        OnDeath?.Invoke();
     }
 
     public void RideGear(Gear gear)

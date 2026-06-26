@@ -6,6 +6,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI gearboxTrackerText;
     [SerializeField] private WinScreen winScreen;
     [SerializeField] private PauseScreen pauseScreen;
+    [SerializeField] private CanvasGroup deathScreen;
 
     public void SetGearboxesActivated(int gearboxesActivated, int gearboxesTotal)
     {
@@ -20,5 +21,12 @@ public class GameUI : MonoBehaviour
     public void DisablePauseScreen()
     {
         pauseScreen.DisablePausing();
+    }
+
+    public void ShowDeathScreen()
+    {
+        deathScreen.alpha = 1.0f;
+        deathScreen.interactable = true;
+        deathScreen.blocksRaycasts = true;
     }
 }

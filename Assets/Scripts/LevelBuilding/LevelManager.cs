@@ -1,7 +1,9 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
@@ -50,6 +52,7 @@ public class LevelManager : MonoBehaviour
         PauseScreen.OnUnpause += OnUnpause;
         
         player = GameObject.FindGameObjectWithTag("Player")?.GetComponent<Player>();
+        if (player) player.OnDeath += OnPlayerDied;
         cameraController = GameObject.FindGameObjectWithTag("MainCamera")?.GetComponent<CameraController>();
         gearboxes = GameObject.FindGameObjectsWithTag("Gearbox").Select(x => x.GetComponent<Gearbox>()).ToArray();
         gameUI = FindFirstObjectByType<GameUI>();
@@ -96,6 +99,7 @@ public class LevelManager : MonoBehaviour
     {
         Time.timeScale = 1.0f;
         player.EnableInputs();
+        restartAction.Enable();
         cameraController.SetZoom(roomHeightInTiles);
         cameraController.TransitionToPosition(RoomToWorldPosition(currentRoomPosition));
     }
@@ -133,6 +137,49 @@ public class LevelManager : MonoBehaviour
     {
         player.EnableInputs();
         restartAction.Enable();
+    }
+
+    private void OnPlayerDied()
+    {
+        restartAction.Disable();
+        player.DisableInputs();
+        gameUI.ShowDeathScreen();
+        StartCoroutine(DeathScreenCoroutine());
+    }
+
+    private IEnumerator DeathScreenCoroutine()
+    {
+        yield return new WaitForSeconds(1.0f);
+
+        bool anyButtonPressed = false;
+        while (!anyButtonPressed)
+        {
+            if (Keyboard.current != null)
+            {
+                foreach (var key in Keyboard.current.allKeys)
+                {
+                    if (key.wasPressedThisFrame)
+                    {
+                        anyButtonPressed = true;
+                    }
+                }
+            }
+            
+            if (Gamepad.current != null)
+            {
+                foreach (var control in Gamepad.current.allControls)
+                {
+                    if (control is ButtonControl button && button.wasPressedThisFrame)
+                    {
+                        anyButtonPressed = true;
+                    }
+                }
+            }
+
+            yield return null;
+        }
+        
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);   
     }
 
     public void UpdateRoomPosition(bool instant = false)
