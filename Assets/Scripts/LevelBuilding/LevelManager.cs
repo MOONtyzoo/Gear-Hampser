@@ -46,13 +46,14 @@ public class LevelManager : MonoBehaviour
         
         restartAction = InputSystem.actions.FindAction("Player/Restart");
         
+        PauseScreen.OnPause += OnPause;
+        PauseScreen.OnUnpause += OnUnpause;
+        
         player = GameObject.FindGameObjectWithTag("Player")?.GetComponent<Player>();
         cameraController = GameObject.FindGameObjectWithTag("MainCamera")?.GetComponent<CameraController>();
         gearboxes = GameObject.FindGameObjectsWithTag("Gearbox").Select(x => x.GetComponent<Gearbox>()).ToArray();
         gameUI = FindFirstObjectByType<GameUI>();
         ValidateLevel();
-        
-        Time.timeScale = 1.0f;
     }
 
     public void ValidateLevel()
@@ -90,9 +91,11 @@ public class LevelManager : MonoBehaviour
         
         if (isValid) Debug.Log("Level validated! It's all good!");
     }
-
+    
     private void Start()
     {
+        Time.timeScale = 1.0f;
+        player.EnableInputs();
         cameraController.SetZoom(roomHeightInTiles);
         cameraController.TransitionToPosition(RoomToWorldPosition(currentRoomPosition));
     }
@@ -117,6 +120,19 @@ public class LevelManager : MonoBehaviour
         isGameOver = true;
         gameUI.DisablePauseScreen();
         gameUI.ShowWinScreen();
+        player.DisableInputs();
+    }
+
+    private void OnPause()
+    {
+        player.DisableInputs();
+        restartAction.Disable();
+    }
+
+    private void OnUnpause()
+    {
+        player.EnableInputs();
+        restartAction.Enable();
     }
 
     public void UpdateRoomPosition(bool instant = false)

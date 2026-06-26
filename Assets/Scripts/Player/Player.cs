@@ -120,6 +120,22 @@ public partial class Player : MonoBehaviour
         trail.enabled = false;
         StartCoroutine(ClearTrailCoroutine());
     }
+
+    public void EnableInputs()
+    {
+        moveAction.Enable();
+        jumpAction.Enable();
+        interactAction.Enable();
+        moveInput = Vector2.zero;
+    }
+
+    public void DisableInputs()
+    {
+        moveAction.Disable();
+        jumpAction.Disable();
+        interactAction.Disable();
+        moveInput = Vector2.zero;
+    }
         
     private IEnumerator ClearTrailCoroutine()
     {

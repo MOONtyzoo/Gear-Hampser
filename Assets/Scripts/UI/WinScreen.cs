@@ -20,7 +20,9 @@ public class WinScreen : MonoBehaviour
     private void NextLevelButton()
     {
         int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
-        if (nextSceneIndex < SceneManager.sceneCount)
+        Debug.Log("Next scene index: " + nextSceneIndex + "");
+        Debug.Log("Scene count: " + SceneManager.sceneCountInBuildSettings);
+        if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         }

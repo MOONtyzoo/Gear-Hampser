@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -6,6 +7,9 @@ using UnityEngine.UI;
 
 public class PauseScreen : MonoBehaviour
 {
+    public static event Action OnPause;
+    public static event Action OnUnpause;
+    
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button mainMenuButton;
@@ -56,6 +60,7 @@ public class PauseScreen : MonoBehaviour
         Time.timeScale = 0.0f;
         ShowScreen();
         isPaused = true;
+        OnPause?.Invoke();
     }
 
     private void Unpause()
@@ -63,6 +68,7 @@ public class PauseScreen : MonoBehaviour
         Time.timeScale = 1.0f;
         HideScreen();
         isPaused = false;
+        OnUnpause?.Invoke();
     }
 
     public bool IsPaused() => isPaused;
