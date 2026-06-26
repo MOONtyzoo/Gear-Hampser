@@ -19,14 +19,6 @@ public class AnimatedButton : Button
     private float selectFeedbackCooldown = 0.2f;
     private float selectFeedbackCooldownTimer = 0.0f;
 
-    protected override void OnValidate()
-    {
-        base.OnValidate();
-        
-        img = GetComponent<Image>();
-        img.sprite = normalSprite;
-    }
-
     protected override void Awake()
     {
         base.Awake();
