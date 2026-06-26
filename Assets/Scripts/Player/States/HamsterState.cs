@@ -9,6 +9,8 @@ public partial class Player
         private PlayerStatsSO playerStats;
         private Rigidbody2D rbody;
         private Boxcaster groundBoxcaster;
+        private Raycaster groundRaycaster;
+        private GameObject visual;
         
         private float gravity;
         private float gravityMult;
@@ -23,6 +25,8 @@ public partial class Player
         public bool jumpOnEnter;
 
         private float walkBlend;
+        private float targetVisualRotation;
+        private Vector3 targetVisualPosition;
         
         public HamsterState(Player runnerObject) : base(runnerObject) { }
         
@@ -31,6 +35,8 @@ public partial class Player
             playerStats = runnerObject.playerStats;
             rbody = runnerObject.rbody;
             groundBoxcaster = runnerObject.groundBoxcaster;
+            groundRaycaster = runnerObject.groundRaycaster;
+            visual = runnerObject.visual;
             
             runnerObject.animator.Play("Idle");
 
@@ -56,6 +62,7 @@ public partial class Player
             if (runnerObject.jumpAction.WasReleasedThisFrame() && rbody.linearVelocityY > 0) rbody.linearVelocityY *= 1.0f - playerStats.jumpCutoff;
             
             runnerObject.animator.SetBool("IsGrounded", IsGrounded());
+            SnapVisualToGround();
         }
 
         public override void FixedUpdate()
@@ -102,6 +109,26 @@ public partial class Player
             timeSinceLastGrounded = playerStats.coyoteTime + 0.1f;
             
             runnerObject.animator.SetTrigger("Jump");
+        }
+
+        private void SnapVisualToGround()
+        {
+            if (groundRaycaster.IsHitting())
+            {
+                targetVisualPosition = groundRaycaster.GetHitDistance() * Vector2.down;
+                targetVisualRotation = groundRaycaster.GetSlopeAngle();
+                Vector3 normal = groundRaycaster.GetSlopeNormal();
+                if (normal.x > 0.0f) targetVisualRotation *= -1.0f;
+            }
+            else
+            {
+                targetVisualPosition = 0.26f * Vector2.down;
+                targetVisualRotation = 0.0f;
+            }
+            
+            visual.transform.localPosition = Vector3.Lerp(visual.transform.localPosition, targetVisualPosition, Time.deltaTime * 15.0f);
+            Quaternion targetRotation = Quaternion.Euler(0.0f, 0.0f, targetVisualRotation);
+            visual.transform.localRotation = Quaternion.Slerp(visual.transform.localRotation, targetRotation, Time.deltaTime * 15.0f);
         }
         
         private bool CanJump() => timeSinceLastGrounded <= playerStats.coyoteTime && timeSinceLastJump >= 0.15f;

@@ -21,6 +21,7 @@ public partial class Player : MonoBehaviour
     
     [Header("References")]
     [SerializeField] private PlayerStatsSO playerStats;
+    [SerializeField] private Raycaster groundRaycaster;
     [SerializeField] private Boxcaster groundBoxcaster;
     [SerializeField] private Interactor interactor;
     [SerializeField] private GameObject visual;
