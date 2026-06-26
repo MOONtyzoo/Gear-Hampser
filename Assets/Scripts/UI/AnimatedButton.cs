@@ -6,19 +6,18 @@ using UnityEngine.UI;
 
 public class AnimatedButton : Button
 {
-    [SerializeField] private Sprite normalSprite;
-    [SerializeField] private Sprite highlightedSprite;
+    [SerializeField] protected Sprite normalSprite;
+    [SerializeField] protected Sprite highlightedSprite;
 
     [SerializeField] private MMF_Player hoverFeedback;
     [SerializeField] private MMF_Player clickFeedback;
     
     private Image img;
-
-    private bool isHovered;
+    
     private bool isSelected;
 
-    private float hoverFeedbackCooldown = 0.2f;
-    private float hoverFeedbackCooldownTimer = 0.0f;
+    private float selectFeedbackCooldown = 0.2f;
+    private float selectFeedbackCooldownTimer = 0.0f;
 
     protected override void OnValidate()
     {
@@ -37,12 +36,7 @@ public class AnimatedButton : Button
     public override void OnPointerEnter(PointerEventData eventData)
     {
         base.OnPointerEnter(eventData);
-        isHovered = true;
-        if (hoverFeedbackCooldownTimer <= 0.0f)
-        {
-            hoverFeedback.PlayFeedbacks();
-            hoverFeedbackCooldownTimer = hoverFeedbackCooldown;
-        }
+        EventSystem.current.SetSelectedGameObject(gameObject);
     }
 
     public override void OnPointerClick(PointerEventData eventData)
@@ -51,20 +45,14 @@ public class AnimatedButton : Button
         clickFeedback.PlayFeedbacks();
     }
 
-    public override void OnPointerExit(PointerEventData eventData)
-    {
-        base.OnPointerExit(eventData);
-        isHovered = false;
-    }
-
     public override void OnSelect(BaseEventData eventData)
     {
         isSelected = true;
         base.OnSelect(eventData);
-        if (hoverFeedbackCooldownTimer <= 0.0f)
+        if (selectFeedbackCooldownTimer <= 0.0f)
         {
             hoverFeedback.PlayFeedbacks();
-            hoverFeedbackCooldownTimer = hoverFeedbackCooldown;
+            selectFeedbackCooldownTimer = selectFeedbackCooldown;
         }
     }
 
@@ -76,7 +64,7 @@ public class AnimatedButton : Button
 
     private void Update()
     {
-        if (isHovered || isSelected)
+        if (isSelected)
         {
             img.sprite = highlightedSprite;            
         }
@@ -85,6 +73,6 @@ public class AnimatedButton : Button
             img.sprite = normalSprite;
         }
         
-        if (hoverFeedbackCooldownTimer > 0.0f) hoverFeedbackCooldownTimer -= Time.deltaTime;
+        if (selectFeedbackCooldownTimer > 0.0f) selectFeedbackCooldownTimer -= Time.deltaTime;
     }
 }
