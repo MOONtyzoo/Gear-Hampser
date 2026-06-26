@@ -71,7 +71,7 @@ public class Gear : MonoBehaviour, IInteractable
         float finalTorque = -moveInput.x * playerStats.gearTorque;
         if (groundSlope > playerStats.gearMaxSlopeAngle) finalTorque *= playerStats.gearMaxSlopeWeakening;
         rbody.AddTorque(finalTorque);
-        rbody.AddForce(moveInput * 0.1f);
+        rbody.position = rbody.position += moveInput * 0.1f * Time.fixedDeltaTime;
     }
     
     public void AddTorque(float torque) => rbody.AddTorque(torque);

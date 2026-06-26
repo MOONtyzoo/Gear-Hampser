@@ -24,5 +24,6 @@ MonoBehaviour:
   gearPhysicsMat: {fileID: 6200000, guid: b9f163a40bcb46c4d9c769a952b03b0b, type: 2}
   gearMaxSlopeAngle: 30
   gearMaxSlopeWeakening: 0.2
+  CanJumpOutOfUnslottedGear: 0
   jumpBuffer: 0.17
   coyoteTime: 0.14
