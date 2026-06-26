@@ -22,6 +22,7 @@ public class PlayerStatsSO : ScriptableObject
     [SerializeField, Range(0.0f, 45.0f)] public float gearMaxSlopeAngle;
     [Tooltip("The gear's force is weakened by this factor on unclimbable slopes")]
     [SerializeField, Range(0.0f, 1.0f)] public float gearMaxSlopeWeakening;
+    [SerializeField] public bool CanJumpOutOfUnslottedGear;
     
     [Header("Assists")]
     [Tooltip("How much time the jump input is buffered for. Useful for pressing a jump input just before landing on ground.")]
