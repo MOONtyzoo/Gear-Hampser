@@ -14,7 +14,10 @@ public class Gearbox : MonoBehaviour, IInteractable
     [SerializeField, TextArea(1, 5)] private string detachText;
     
     [Header("Animation")]
-    [SerializeField] private SpriteRenderer outlineSprite;
+    [SerializeField] private SpriteRenderer outlineSpriteRenderer;
+    [SerializeField] private SpriteRenderer bodySpriteRenderer;
+    [SerializeField] private Sprite normalBodySprite;
+    [SerializeField] private Sprite goldBodySprite;
     [SerializeField] private MMPositionShaker shaker;
     [SerializeField, Range(-50.0f, 50.0f)] private float motorTorque = 10.0f;
 
@@ -34,13 +37,13 @@ public class Gearbox : MonoBehaviour, IInteractable
 
     public void Select()
     {
-        outlineSprite.enabled = true;
+        outlineSpriteRenderer.enabled = true;
         selectedText.gameObject.SetActive(true);
     }
 
     public void Deselect()
     {
-        outlineSprite.enabled = false;
+        outlineSpriteRenderer.enabled = false;
         selectedText.gameObject.SetActive(false);
     }
 
@@ -59,6 +62,7 @@ public class Gearbox : MonoBehaviour, IInteractable
     {
         selectedText.text = gearSlot.HasGear() ? detachText : attachText;
         shaker.enabled = gearSlot.HasGear();
+        bodySpriteRenderer.sprite = gearSlot.HasGear() ? goldBodySprite : normalBodySprite;
     }
 
     private void FixedUpdate()

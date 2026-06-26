@@ -136,7 +136,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 42
+      y: 78
       width: 34
       height: 28
     spriteID: 2a8b25973c9be3b4ba92edcdc41959d4
@@ -147,7 +147,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 42}
+    uvTransform: {x: 4, y: 78}
   - name: Outline
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -169,6 +169,27 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
+  - name: BodyAlt
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 42
+      width: 34
+      height: 28
+    spriteID: 54ee6fdef2a948f4591bf4d975a87d6f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 42}
   spriteSheetImportData: []
   tileSetImportData:
   - name: Hampter_1
@@ -489,6 +510,31 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
+      value0: 628580689
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: BodyAlt
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: BodyAlt
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 1
+        y: 1
+        width: 34
+        height: 28
+      spriteId: 54ee6fdef2a948f4591bf4d975a87d6f
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 1
+    uuid:
       value0: 3383614466
       value1: 0
       value2: 0
@@ -512,7 +558,7 @@ ScriptedImporter:
     tileCells: []
     tileSetIndex: 0
     parentIndex: -1
-  - layerIndex: 1
+  - layerIndex: 2
     uuid:
       value0: 3694729100
       value1: 0

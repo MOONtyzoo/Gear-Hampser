@@ -545,7 +545,10 @@ MonoBehaviour:
   detachText: '[Shift] to Detach
 
     [Space] to Jump'
-  outlineSprite: {fileID: 8148172528607044353}
+  outlineSpriteRenderer: {fileID: 8148172528607044353}
+  bodySpriteRenderer: {fileID: 2187741598402742230}
+  normalBodySprite: {fileID: 7526123892303906645, guid: 8c3270cb78053c140876b9cedf711339, type: 3}
+  goldBodySprite: {fileID: -5079225075485649915, guid: 8c3270cb78053c140876b9cedf711339, type: 3}
   shaker: {fileID: 7681374094978857715}
   motorTorque: 20
 --- !u!61 &762093123473420528
