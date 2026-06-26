@@ -14136,6 +14136,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5642053717174574667, guid: dcda8cb8811d8c440b5fab001f6afb44, type: 3}
+      propertyPath: reverseGearRotation
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
