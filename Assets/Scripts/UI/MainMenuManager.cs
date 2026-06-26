@@ -45,6 +45,7 @@ public class MainMenuManager : MonoBehaviour
             Destroy(child.gameObject);
         }
         
+        UnlockAllLevels();
         foreach (LevelSO level in levels)
         {
             LevelButton levelButton = Instantiate(levelButtonPrefab, levelButtonsParent);
