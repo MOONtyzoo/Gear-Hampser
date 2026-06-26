@@ -21,6 +21,8 @@ public class LevelManager : MonoBehaviour
     
     private InputAction restartAction;
     
+    private PauseScreen pauseScreen;
+    
     private Vector2 currentRoomPosition;
 
     private void OnValidate()
@@ -46,6 +48,7 @@ public class LevelManager : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player")?.GetComponent<Player>();
         cameraController = GameObject.FindGameObjectWithTag("MainCamera")?.GetComponent<CameraController>();
         gearboxes = GameObject.FindGameObjectsWithTag("Gearbox").Select(x => x.GetComponent<Gearbox>()).ToArray();
+        pauseScreen = FindFirstObjectByType<PauseScreen>();
         ValidateLevel();
     }
 
@@ -94,6 +97,7 @@ public class LevelManager : MonoBehaviour
     private void Update()
     {
         if (restartAction.triggered) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        
         UpdateRoomPosition();
     }
 

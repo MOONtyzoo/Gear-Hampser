@@ -30,9 +30,9 @@ public class SimpleWaveAnimator : MonoBehaviour
 
     private void Update()
     {
-        transform.localPosition = initialPosition + positionOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.time + timeOffset + positionTimeOffset));
-        float rotation = initialRotation + rotationOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.time + timeOffset + rotationTimeOffset));
+        transform.localPosition = initialPosition + positionOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.unscaledTime + timeOffset + positionTimeOffset));
+        float rotation = initialRotation + rotationOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.unscaledTime + timeOffset + rotationTimeOffset));
         transform.localRotation = Quaternion.Euler(0.0f, 0.0f, rotation);
-        transform.localScale = initialScale + scaleOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.time + timeOffset + scaleTimeOffset));
+        transform.localScale = initialScale + scaleOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.unscaledTime + timeOffset + scaleTimeOffset));
     }
 }

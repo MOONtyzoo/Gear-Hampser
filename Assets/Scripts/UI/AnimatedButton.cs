@@ -73,6 +73,6 @@ public class AnimatedButton : Button
             img.sprite = normalSprite;
         }
         
-        if (selectFeedbackCooldownTimer > 0.0f) selectFeedbackCooldownTimer -= Time.deltaTime;
+        if (selectFeedbackCooldownTimer > 0.0f) selectFeedbackCooldownTimer -= Time.unscaledDeltaTime;
     }
 }
