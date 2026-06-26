@@ -144,6 +144,7 @@ public class LevelManager : MonoBehaviour
         restartAction.Disable();
         player.DisableInputs();
         gameUI.ShowDeathScreen();
+        gameUI.DisablePauseScreen();
         StartCoroutine(DeathScreenCoroutine());
     }
 
