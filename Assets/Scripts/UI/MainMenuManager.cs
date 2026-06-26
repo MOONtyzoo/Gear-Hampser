@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class MainMenuManager : MonoBehaviour
@@ -54,32 +55,37 @@ public class MainMenuManager : MonoBehaviour
     {
         foreach (KeyValuePair<Screens, CanvasGroup> screen in screensDictionary)
         {
-            HideCanvasGroup(screen.Value);
+            HideScreen(screen.Key);
         }
     }
 
     private void SwitchScreen(Screens newScreen)
     {
-        CanvasGroup oldScreenGroup = screensDictionary[currentScreen];
-        CanvasGroup newScreenGroup = screensDictionary[newScreen];
-        
-        HideCanvasGroup(oldScreenGroup);
-        ShowCanvasGroup(newScreenGroup);
-        
+        HideScreen(currentScreen);
+        ShowScreen(newScreen);
         currentScreen = newScreen;
     }
 
-    private void ShowCanvasGroup(CanvasGroup group)
+    private void ShowScreen(Screens screen)
     {
+        CanvasGroup group = screensDictionary[screen];
         group.alpha = 1.0f;
         group.interactable = true;
         group.blocksRaycasts = true;
+
+        GameObject defaultSelection = null;
+        if (screen == Screens.Title) defaultSelection = playButton.gameObject;
+        if (screen == Screens.LevelSelect) defaultSelection = levelBackButton.gameObject;
+        EventSystem.current.SetSelectedGameObject(defaultSelection);
+        
     }
 
-    private void HideCanvasGroup(CanvasGroup group)
+    private void HideScreen(Screens screen)
     {
+        CanvasGroup group = screensDictionary[screen];
         group.alpha = 0.0f;
         group.interactable = false;
         group.blocksRaycasts = false;
+        EventSystem.current.SetSelectedGameObject(null);
     }
 }
