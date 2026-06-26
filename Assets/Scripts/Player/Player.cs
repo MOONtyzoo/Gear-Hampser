@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using Interactables;
+using MoreMountains.Feedbacks;
 using StateMachine;
 using TMPro;
 using UnityEngine;
@@ -28,6 +29,11 @@ public partial class Player : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private ParticleSystem poofParticlesPrefab;
     [SerializeField] private TrailRenderer trail;
+    
+    [Header("Feedbacks")]
+    [SerializeField] private MMF_Player jumpFeedback;
+    [SerializeField] private MMF_Player landFeedback;
+    [SerializeField] private MMF_Player deathFeedback;
 
     [Header("Debug")]
     [SerializeField] private TextMeshPro stateDebugText;
@@ -110,6 +116,7 @@ public partial class Player : MonoBehaviour
         stateMachine.TransitionToState(StateKey.Hamster);
         Destroy(gameObject);
         OnDeath?.Invoke();
+        deathFeedback?.PlayFeedbacks();
     }
 
     public void RideGear(Gear gear)

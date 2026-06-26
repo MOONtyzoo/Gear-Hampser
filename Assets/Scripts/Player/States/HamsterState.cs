@@ -21,6 +21,7 @@ public partial class Player
 
         private bool isJumpBuffered;
         private float jumpBufferTimer;
+        private bool hasLanded = true;
 
         public bool jumpOnEnter;
 
@@ -51,6 +52,13 @@ public partial class Player
         {
             timeSinceLastGrounded += Time.deltaTime;
             if (IsGrounded()) timeSinceLastGrounded = 0.0f;
+
+            if (!IsGrounded()) hasLanded = false;
+            if (IsGrounded() && !hasLanded)
+            {
+                hasLanded = true;
+                runnerObject.landFeedback?.PlayFeedbacks();
+            }
             
             jumpBufferTimer += Time.deltaTime;
             if (jumpBufferTimer >= playerStats.jumpBuffer) isJumpBuffered = false;
@@ -63,6 +71,7 @@ public partial class Player
             
             runnerObject.animator.SetBool("IsGrounded", IsGrounded());
             SnapVisualToGround();
+            
         }
 
         public override void FixedUpdate()
@@ -109,6 +118,7 @@ public partial class Player
             timeSinceLastGrounded = playerStats.coyoteTime + 0.1f;
             
             runnerObject.animator.SetTrigger("Jump");
+            runnerObject.jumpFeedback?.PlayFeedbacks();
         }
 
         private void SnapVisualToGround()
