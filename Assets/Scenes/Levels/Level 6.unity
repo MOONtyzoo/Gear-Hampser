@@ -606,6 +606,14 @@ PrefabInstance:
       propertyPath: length
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 5045818173543854658, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
+      propertyPath: alternateDirections
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045818173543854658, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
+      propertyPath: reverseBothDirections
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5265648573158986000, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
       propertyPath: m_Size.y
       value: 20
@@ -5564,6 +5572,14 @@ PrefabInstance:
       propertyPath: previewOffset
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5045818173543854658, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
+      propertyPath: alternateDirections
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045818173543854658, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
+      propertyPath: reverseBothDirections
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5265648573158986000, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
       propertyPath: m_Size.y
       value: 20
@@ -5711,6 +5727,14 @@ PrefabInstance:
       propertyPath: length
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 5045818173543854658, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
+      propertyPath: alternateDirections
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045818173543854658, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
+      propertyPath: reverseBothDirections
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5265648573158986000, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
       propertyPath: m_Size.y
       value: 20
@@ -5795,6 +5819,14 @@ PrefabInstance:
     - target: {fileID: 5045818173543854658, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
       propertyPath: length
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045818173543854658, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
+      propertyPath: alternateDirections
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045818173543854658, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
+      propertyPath: reverseBothDirections
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5265648573158986000, guid: 5193f3c595ffbdd41baaa48a666974d9, type: 3}
       propertyPath: m_Size.y
