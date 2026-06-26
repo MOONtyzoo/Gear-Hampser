@@ -15,6 +15,7 @@ public class PauseScreen : MonoBehaviour
     private InputAction cancelAction;
 
     private bool isPaused;
+    private bool pauseDisabled;
     
     private void Awake()
     {
@@ -30,6 +31,7 @@ public class PauseScreen : MonoBehaviour
 
     private void Update()
     {
+        if (pauseDisabled) return;
         if (!isPaused && pauseAction.triggered) Pause();
         else if (isPaused && (pauseAction.triggered || cancelAction.triggered)) Unpause(); 
     }
@@ -64,6 +66,12 @@ public class PauseScreen : MonoBehaviour
     }
 
     public bool IsPaused() => isPaused;
+
+    public void DisablePausing()
+    {
+        pauseDisabled = true;
+        Unpause();
+    }
     
     private void ShowScreen()
     {

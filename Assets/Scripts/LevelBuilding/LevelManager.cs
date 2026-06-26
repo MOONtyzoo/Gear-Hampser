@@ -22,6 +22,7 @@ public class LevelManager : MonoBehaviour
     private InputAction restartAction;
     
     private GameUI gameUI;
+    private bool isGameOver;
     
     private Vector2 currentRoomPosition;
 
@@ -50,6 +51,8 @@ public class LevelManager : MonoBehaviour
         gearboxes = GameObject.FindGameObjectsWithTag("Gearbox").Select(x => x.GetComponent<Gearbox>()).ToArray();
         gameUI = FindFirstObjectByType<GameUI>();
         ValidateLevel();
+        
+        Time.timeScale = 1.0f;
     }
 
     public void ValidateLevel()
@@ -96,9 +99,24 @@ public class LevelManager : MonoBehaviour
 
     private void Update()
     {
+        if (isGameOver) return;
+        
         if (restartAction.triggered) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        
         gameUI.SetGearboxesActivated(GetActivatedGearboxes(), gearboxes.Length);
+        if (GetActivatedGearboxes() >= gearboxes.Length)
+        {
+            WinGame();
+        }
+        
         UpdateRoomPosition();
+    }
+
+    private void WinGame()
+    {
+        isGameOver = true;
+        gameUI.DisablePauseScreen();
+        gameUI.ShowWinScreen();
     }
 
     public void UpdateRoomPosition(bool instant = false)
