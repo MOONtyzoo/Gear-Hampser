@@ -8,6 +8,7 @@ TagManager:
   - Hazard
   - WarpPipe
   - Gearbox
+  - CameraRig
   layers:
   - Default
   - TransparentFX

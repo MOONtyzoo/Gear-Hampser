@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Interactables;
+using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -23,6 +24,11 @@ public class Gear : MonoBehaviour, IInteractable
     [SerializeField] private List<Sprite> gearSprites;
     [SerializeField] private List<Sprite> outlineSprites;
     [SerializeField, Range(1.0f, 3.0f)] private float rotationSpeedAdjustment = 1.0f;
+    
+    [Header("Feedbacks")]
+    [SerializeField] private MMF_Player attachFeedback;
+    [SerializeField] private MMF_Player detachFeedback;
+    [SerializeField] private MMF_Player landFeedback;
 
     private Rigidbody2D rbody;
     private float groundSlope;
@@ -100,6 +106,7 @@ public class Gear : MonoBehaviour, IInteractable
         isAttachedToSlot = true;
         this.gearSlot = gearSlot;
         gearSlot.OnGearAttached(this);
+        attachFeedback?.PlayFeedbacks();
     }
 
     public void DetachGear()
@@ -107,6 +114,7 @@ public class Gear : MonoBehaviour, IInteractable
         isAttachedToSlot = false;
         gearSlot.OnGearDetached();
         gearSlot = null;
+        detachFeedback?.PlayFeedbacks();
     }
     
     public bool IsAttachedToSlot() => isAttachedToSlot;

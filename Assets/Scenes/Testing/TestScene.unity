@@ -12069,11 +12069,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!20 &519420031 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 6646233098423070527, guid: 461769aecb53f9848baad8d3cfc96137, type: 3}
-  m_PrefabInstance: {fileID: 5837430529907124050}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &535889044
 GameObject:
   m_ObjectHideFlags: 0
@@ -42784,7 +42779,7 @@ PrefabInstance:
     - target: {fileID: 6987205621359057712, guid: 57251771763cb254c8dc3cbd0c18bd15, type: 3}
       propertyPath: m_Camera
       value: 
-      objectReference: {fileID: 519420031}
+      objectReference: {fileID: 0}
     - target: {fileID: 7374340966314219075, guid: 57251771763cb254c8dc3cbd0c18bd15, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

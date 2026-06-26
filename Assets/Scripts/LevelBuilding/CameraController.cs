@@ -11,7 +11,7 @@ public class CameraController : MonoBehaviour
 
     private void Awake()
     {
-        cam = GetComponent<Camera>();
+        cam = GetComponentInChildren<Camera>();
     }
 
     public void TransitionToPosition(Vector2 newPosition, bool instant = false)

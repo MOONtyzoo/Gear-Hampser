@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -71,7 +72,7 @@ public class LevelManager : MonoBehaviour
         }
         else playerRbody = player.GetComponent<Rigidbody2D>();
         
-        cameraController = GameObject.FindGameObjectWithTag("MainCamera")?.GetComponent<CameraController>();
+        cameraController = GameObject.FindGameObjectWithTag("CameraRig")?.GetComponent<CameraController>();
         if (!cameraController)
         {
             Debug.LogError("This level needs a cameraController!", this);
@@ -97,11 +98,11 @@ public class LevelManager : MonoBehaviour
     
     private void Start()
     {
-        Time.timeScale = 1.0f;
         player.EnableInputs();
         restartAction.Enable();
         cameraController.SetZoom(roomHeightInTiles);
         cameraController.TransitionToPosition(RoomToWorldPosition(currentRoomPosition));
+        MMTimeManager.Instance.SetTimeScaleTo(1.0f);
     }
 
     private void Update()

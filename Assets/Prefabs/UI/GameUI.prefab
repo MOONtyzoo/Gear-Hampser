@@ -99,6 +99,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1250761406388116897}
   - component: {fileID: 4295650461854040816}
+  - component: {fileID: 4112104473734857130}
   - component: {fileID: 677596257763701053}
   m_Layer: 5
   m_Name: PauseScreen
@@ -149,6 +150,25 @@ MonoBehaviour:
   restartButton: {fileID: 380728781239314711}
   mainMenuButton: {fileID: 6203963539837231168}
   quitButton: {fileID: 3779697523049941069}
+--- !u!114 &4112104473734857130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444220171846548503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f7de9ef06f04864391a928af29f4b46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMTimeManager
+  NormalTimeScale: 1
+  UpdateTimescale: 1
+  UpdateFixedDeltaTime: 1
+  UpdateMaximumDeltaTime: 1
+  CurrentTimeScale: 1
+  TargetTimeScale: 1
+  TestButton: 0
 --- !u!225 &677596257763701053
 CanvasGroup:
   m_ObjectHideFlags: 0

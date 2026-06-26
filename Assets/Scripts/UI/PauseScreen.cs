@@ -1,4 +1,5 @@
 using System;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -14,6 +15,8 @@ public class PauseScreen : MonoBehaviour
     [SerializeField] private Button restartButton;
     [SerializeField] private Button mainMenuButton;
     [SerializeField] private Button quitButton;
+
+    private MMTimeManager timeManager;
     
     private InputAction pauseAction;
     private InputAction cancelAction;
@@ -23,6 +26,8 @@ public class PauseScreen : MonoBehaviour
     
     private void Awake()
     {
+        timeManager = GetComponent<MMTimeManager>();
+        
         pauseAction = InputSystem.actions.FindAction("Player/Pause");
         cancelAction = InputSystem.actions.FindAction("Player/Cancel");
         
@@ -57,7 +62,7 @@ public class PauseScreen : MonoBehaviour
     
     private void Pause()
     {
-        Time.timeScale = 0.0f;
+        timeManager.SetTimeScaleTo(0.0f);
         ShowScreen();
         isPaused = true;
         OnPause?.Invoke();
@@ -65,7 +70,7 @@ public class PauseScreen : MonoBehaviour
 
     private void Unpause()
     {
-        Time.timeScale = 1.0f;
+        timeManager.SetTimeScaleTo(1.0f);
         HideScreen();
         isPaused = false;
         OnUnpause?.Invoke();
