@@ -1,6 +1,7 @@
 using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameUI : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public class GameUI : MonoBehaviour
     {
         winScreen.ShowScreen();
         winScreenFeedback?.PlayFeedbacks();
+        PlayerPrefs.SetInt("LevelsUnlocked", SceneManager.GetActiveScene().buildIndex);
     }
 
     public void DisablePauseScreen()

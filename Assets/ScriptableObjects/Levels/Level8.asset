@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Level8
   m_EditorClassIdentifier: Assembly-CSharp::LevelSO
   levelNumber: 8
-  levelTitle: idk
+  levelTitle: ' '
   sceneName: Level 8
