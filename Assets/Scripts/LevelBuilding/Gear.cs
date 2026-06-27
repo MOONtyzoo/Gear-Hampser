@@ -15,6 +15,10 @@ public class Gear : MonoBehaviour, IInteractable
     [SerializeField] private Hitbox playerHitbox;
     [SerializeField] private Raycaster groundRaycaster;
 
+    [Header("Settings")]
+    [SerializeField] private bool autoAttachToSlot;
+    [SerializeField] private GearSlot autoAttachSlot;
+
     [Header("Animation")]
     [SerializeField] private SpriteRenderer gearSprite;
     [SerializeField] private SpriteRenderer outlineSprite;
@@ -44,6 +48,8 @@ public class Gear : MonoBehaviour, IInteractable
         
         Deselect();
         OnPlayerRideEnd(null);
+        
+        if (autoAttachToSlot) AttachGear(autoAttachSlot);
     }
 
     private void Update()
@@ -101,12 +107,12 @@ public class Gear : MonoBehaviour, IInteractable
     
     public bool CanInteract(Player player) => player.GetState() == Player.StateKey.Hamster;
 
-    public void AttachGear(GearSlot gearSlot)
+    public void AttachGear(GearSlot gearSlot, bool noFeedbacks = false)
     {
         isAttachedToSlot = true;
         this.gearSlot = gearSlot;
         gearSlot.OnGearAttached(this);
-        attachFeedback?.PlayFeedbacks();
+        if (!noFeedbacks) attachFeedback?.PlayFeedbacks();
     }
 
     public void DetachGear()
