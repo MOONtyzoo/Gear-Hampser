@@ -20,6 +20,16 @@ public class Gearbox : MonoBehaviour, IInteractable
     [SerializeField] private Sprite goldBodySprite;
     [SerializeField] private MMPositionShaker shaker;
     [SerializeField, Range(-50.0f, 50.0f)] private float motorTorque = 10.0f;
+    
+    [Header("Feedbacks")]
+    [SerializeField] private MMF_Player engineOnFeedback;
+    [SerializeField] private MMF_Player engineOffFeedback;
+
+    private void Awake()
+    {
+        gearSlot.OnGearAttachedEvent += () => engineOnFeedback?.PlayFeedbacks();
+        gearSlot.OnGearDetachedEvent += () => engineOffFeedback?.PlayFeedbacks();
+    }
 
     public void Interact(Player player)
     {
