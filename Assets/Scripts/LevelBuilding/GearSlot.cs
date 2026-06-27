@@ -1,7 +1,11 @@
+using System;
 using UnityEngine;
 
 public class GearSlot : MonoBehaviour, IMechanism
 {
+    public event Action OnGearAttachedEvent;
+    public event Action OnGearDetachedEvent;
+    
     private Gear gear;
     private Rigidbody2D gearRbody;
     private MechanismSystem mechanismSystem;
@@ -18,12 +22,14 @@ public class GearSlot : MonoBehaviour, IMechanism
         gearRbody = gear.GetComponent<Rigidbody2D>();
         gearStartRotation = gearRbody.rotation;
         mechanismStartProgress = mechanismProgress;
+        OnGearAttachedEvent?.Invoke();
     }
 
     public void OnGearDetached()
     {
         gear = null;
         gearRbody = null;
+        OnGearDetachedEvent?.Invoke();
     }
 
     public Gear GetGear() => gear;

@@ -33,6 +33,8 @@ public class Gear : MonoBehaviour, IInteractable
     [SerializeField] private MMF_Player attachFeedback;
     [SerializeField] private MMF_Player detachFeedback;
     [SerializeField] private MMF_Player landFeedback;
+    [SerializeField] private MMF_Player playerRideFeedback;
+    [SerializeField] private MMF_Player playerRideEndFeedback;
 
     private Rigidbody2D rbody;
     private float groundSlope;
@@ -132,6 +134,7 @@ public class Gear : MonoBehaviour, IInteractable
         playerHitbox.OnHit += player.Die;
         hampsterFrontSprite.enabled = true;
         hampsterBackSprite.enabled = true;
+        playerRideFeedback?.PlayFeedbacks();
     }
 
     public void OnPlayerRideEnd(Player player)
@@ -141,6 +144,7 @@ public class Gear : MonoBehaviour, IInteractable
         if (player) playerHitbox.OnHit -= player.Die;
         hampsterFrontSprite.enabled = false;
         hampsterBackSprite.enabled = false;
+        playerRideEndFeedback?.PlayFeedbacks();
     }
     
     public void SetAnimationBlendX(float inputBlendX) => animator.SetFloat("InputBlendX", inputBlendX);
