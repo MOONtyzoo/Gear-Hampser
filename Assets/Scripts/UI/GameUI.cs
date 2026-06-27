@@ -21,7 +21,8 @@ public class GameUI : MonoBehaviour
     {
         winScreen.ShowScreen();
         winScreenFeedback?.PlayFeedbacks();
-        PlayerPrefs.SetInt("LevelsUnlocked", SceneManager.GetActiveScene().buildIndex + 1);
+        int levelsUnlocked = Mathf.Max(PlayerPrefs.GetInt("LevelsUnlocked", 1), SceneManager.GetActiveScene().buildIndex + 1);
+        PlayerPrefs.SetInt("LevelsUnlocked", levelsUnlocked);
     }
 
     public void DisablePauseScreen()
