@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using MoreMountains.Feedbacks;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -16,6 +17,10 @@ public class WarpPipe : MonoBehaviour
     [SerializeField, Range(0.0f, 30.0f)] private float minWarpVelocityV = 10.0f;
     [SerializeField, Range(0.0f, 1.0f)] private float warpVelocityCarry = 0.5f;
     [SerializeField, Range(0.0f, 5.0f)] private float warpCooldown = 0.5f;
+
+    [Header("Feedbacks")]
+    [SerializeField] private MMF_Player enterFeedback;
+    [SerializeField] private MMF_Player exitFeedback;
 
     private Coroutine cooldownRoutine;
     private bool isOnCooldown;
@@ -65,6 +70,9 @@ public class WarpPipe : MonoBehaviour
         
         StartCooldown();
         connectedWarpPipe.StartCooldown();
+        
+        enterFeedback?.PlayFeedbacks();
+        connectedWarpPipe?.exitFeedback.PlayFeedbacks();
     }
     
     public bool IsOnCooldown() => isOnCooldown;
