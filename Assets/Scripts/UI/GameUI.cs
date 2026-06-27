@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ public class GameUI : MonoBehaviour
     [SerializeField] private PauseScreen pauseScreen;
     [SerializeField] private CanvasGroup deathScreen;
 
+    [SerializeField] private MMF_Player winScreenFeedback;
+
     public void SetGearboxesActivated(int gearboxesActivated, int gearboxesTotal)
     {
         gearboxTrackerText.text = $"{gearboxesActivated.ToString()}/{gearboxesTotal.ToString()}";
@@ -16,6 +19,7 @@ public class GameUI : MonoBehaviour
     public void ShowWinScreen()
     {
         winScreen.ShowScreen();
+        winScreenFeedback?.PlayFeedbacks();
     }
 
     public void DisablePauseScreen()
