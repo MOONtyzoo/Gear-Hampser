@@ -43,6 +43,11 @@ public class WarpPipe : MonoBehaviour
         ValidateConnection();
     }
 
+    private void Awake()
+    {
+        ValidateConnection();
+    }
+
     private void OnDrawGizmos()
     {
         if (connectedWarpPipe == null) return;
